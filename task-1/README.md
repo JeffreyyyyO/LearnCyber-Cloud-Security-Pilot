@@ -31,10 +31,8 @@ The solution provisions a single Amazon Linux `t3.micro` EC2 instance (`kp-101-w
 
 <div align="center">
   <img src="./images/task-1-project-architecture.png" alt="KP-101 Architecture Diagram" width="800">
-  <p><em>Figure 1: Public HTTP ingress, blocked SSH, and outbound Session Manager management path.</em></p>
+  <p><em>Public HTTP ingress, blocked SSH, and outbound Session Manager management path.</em></p>
 </div>
-
-*(Note: adjust `project-architecture.png` if your architecture diagram uses a different filename inside `./images/`.)*
 
 ### Design Summary
 
