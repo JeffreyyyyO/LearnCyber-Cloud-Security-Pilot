@@ -4,7 +4,7 @@
   <p><strong>LearnCyber Academy · Cloud Security Pilot</strong></p>
   <p>Executed by <strong>Jeffrey Obi</strong> · 26th November, 2026</p>
   <p>
-    <a href="./docs/Cloud%20Security%20Pilot%20Week%201%2C%20Task%201%20%E2%80%94%20Launch%20%26%20Secure%20a%20Web%20Server.pdf"><strong>📄 Full Project Report (PDF)</strong></a>
+    <a href="./docs/task1-launch-secure-web-server.pdf"><strong>📄 Full Project Report (PDF)</strong></a>
   </p>
   <p>
     <code>#CloudSecurity</code> <code>#AWS</code> <code>#EC2</code> <code>#NetworkSecurity</code> <code>#SessionManager</code> <code>#IAM</code> <code>#LeastPrivilege</code>
@@ -156,5 +156,5 @@ Four tags were applied to `kp-101-web` for finance and operational traceability:
 ---
 
 <div align="center">
-  <p><a href="./docs/Cloud%20Security%20Pilot%20Week%201%2C%20Task%201%20%E2%80%94%20Launch%20%26%20Secure%20a%20Web%20Server.pdf"><strong>📄 View Full Detailed Report (PDF)</strong></a></p>
+  <p><a href="./docs/task1-launch-secure-web-server.pdf"><strong>📄 View Full Detailed Report (PDF)</strong></a></p>
 </div>
