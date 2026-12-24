@@ -19,7 +19,7 @@ This section contains the Cloud Security projects I completed from the program.
 
 | Week & Task | Issue Date | Project Title |
 | :---: | :---: | :---: |
-| **Week 1 · Task 1** | November 22nd | [**Launch & Secure a Web Server**](<./docs/task-1/README.md>)
-| **Week 1 · Task 2** | November 29th | [**Set Up Users & Groups with Least Privilege**](<./docs/task-2/README.md>)
-| **Week 1 · Task 3** | December 6th | [**Build a Two-Tier Network**](<./docs/task-3/README.md>)
-| **Week 1 · Task 4** | December 13th | [**Secure Storage & a Private Database**](<./docs/task-4/README.md>)
+| **Week 1 · Task 1** | November 22nd | [**Launch & Secure a Web Server**](<./task-1/README.md>)
+| **Week 1 · Task 2** | November 29th | [**Set Up Users & Groups with Least Privilege**](<./task-2/README.md>)
+| **Week 1 · Task 3** | December 6th | [**Build a Two-Tier Network**](<./task-3/README.md>)
+| **Week 1 · Task 4** | December 13th | [**Secure Storage & a Private Database**](<./task-4/README.md>)
