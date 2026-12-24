@@ -15,7 +15,7 @@
 
 ## Disclaimer
 
-This project was completed as part of the [**LearnCyber Academy Cloud Security Pilot**](https://lcacademy.uk/) training programme for educational and portfolio purposes. All security configurations and deployments were performed inside a temporarily provisioned AWS sandbox environment provided by LearnCyber. No real production environments, customer data, or live attack targets were involved. All screenshots are original evidence captured during execution.
+This project was completed as part of the [**LearnCyber Academy**](https://lcacademy.uk/) **Cloud Security Pilot** training programme for educational and portfolio purposes. All security configurations and deployments were performed inside a temporarily provisioned AWS sandbox environment provided by LearnCyber. No real production environments, customer data, or live attack targets were involved. All screenshots are original evidence captured during execution.
 
 ---
 
