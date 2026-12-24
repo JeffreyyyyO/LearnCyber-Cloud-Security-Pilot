@@ -15,8 +15,11 @@ The [**LearnCyber**](https://lcacademy.uk/) **Cloud Security Pilot** training pr
 
 ## Projects
 
-This section contains Cloud Security projects I completed.
+This section contains the Cloud Security projects I completed from the program.
 
 | Week & Task | Issue Date | Project Title |
 | :---: | :---: | :---: |
-| **Week 1 · Task 1** | November 22nd | [**Launch & Secure a Web Server**](<./docs/Cloud Security Pilot Week 1, Task 1 — Launch & Secure a Web Server.pdf>)
+| **Week 1 · Task 1** | November 22nd | [**Launch & Secure a Web Server**](<./docs/task-1/README.md>)
+| **Week 1 · Task 2** | November 29th | [**Set Up Users & Groups with Least Privilege**](<./docs/task-2/README.md>)
+| **Week 1 · Task 3** | December 6th | [**Build a Two-Tier Network**](<./docs/task-3/README.md>)
+| **Week 1 · Task 4** | December 13th | [**Secure Storage & a Private Database**](<./docs/task-4/README.md>)
