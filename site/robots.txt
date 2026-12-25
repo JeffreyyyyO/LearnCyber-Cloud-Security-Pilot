@@ -1,0 +1,8 @@
+# Cloud Security Pilot Internship Portfolio — LearnCyber Academy, UK
+# Replace the Sitemap URL below with your deployed GitHub Pages or custom domain URL.
+
+User-agent: *
+Allow: /
+Disallow: /_site/
+
+Sitemap: https://jeffreyyyyo.github.io/LearnCyber-Cloud-Security-Pilot/sitemap.xml

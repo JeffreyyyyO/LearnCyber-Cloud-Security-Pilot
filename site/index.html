@@ -1,0 +1,2673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Security Pilot Internship · LearnCyber Academy, UK — Portfolio by Jeffrey Obi</title>
+  <meta name="description" content="Portfolio of the 4-week Cloud Security Pilot internship at LearnCyber Academy, UK, executed by Jeffrey Obi: secure EC2 web hosting, IAM least privilege, two-tier VPC networking, and encrypted private storage/database on AWS.">
+  <meta name="author" content="Jeffrey Obi">
+  <meta name="keywords" content="Cloud Security, AWS, IAM, Least Privilege, VPC, Two-Tier Network, S3, RDS, PostgreSQL, KMS, EBS, Session Manager, Terraform, LearnCyber Academy">
+  <meta name="theme-color" content="#0052D4">
+
+  <!-- Favicons & Touch Icons -->
+  <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
+
+  <!-- Open Graph / Social Thumbnail -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cloud Security Pilot Internship · LearnCyber Academy, UK — Jeffrey Obi">
+  <meta property="og:description" content="4 hands-on AWS Cloud Security projects: secure web server, IAM least privilege, two-tier VPC network, and encrypted private database/storage.">
+  <meta property="og:image" content="./images/og-thumbnail.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cloud Security Pilot Internship portfolio cover graphic in cobalt blue">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cloud Security Pilot Internship · LearnCyber Academy, UK">
+  <meta name="twitter:description" content="4-week AWS Cloud Security portfolio by Jeffrey Obi — architecture diagrams, original evidence screenshots, and PDF reports.">
+  <meta name="twitter:image" content="./images/og-thumbnail.png">
+
+  <!-- Fonts: Google Sans (display/body) + Mono for terminal accents -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- PDF.js for in-browser PDF viewing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg: #0052D4;
+      --bg-deep: #003B9E;
+      --bg-darker: #002766;
+      --bg-card: rgba(0, 26, 74, 0.62);
+      --bg-card-solid: #00378F;
+      --bg-glass: rgba(0, 58, 158, 0.78);
+      --line: rgba(255, 255, 255, 0.22);
+      --line-strong: rgba(255, 255, 255, 0.45);
+      --line-faint: rgba(255, 255, 255, 0.1);
+      --white: #FFFFFF;
+      --ice: #E6F4FF;
+      --cyan: #8CE0FF;
+      --sky: #B9E6FF;
+      --ink: #051B40;
+      --ink-soft: #1A3A6B;
+      --lime: #A8FF9E;
+      --amber: #FFD166;
+      --rose: #FF8FA3;
+      --sans: 'Google Sans', 'Product Sans', 'Google Sans Text', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --mono: 'JetBrains Mono', 'IBM Plex Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      --maxw: 1240px;
+      --radius: 6px;
+      --radius-lg: 12px;
+      --shadow: 0 20px 50px rgba(0, 12, 40, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--white);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Technical blueprint grid inspired by LearnCyber */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.075) 1px, transparent 1px),
+        radial-gradient(circle at 82% 18%, rgba(140, 224, 255, 0.20), transparent 42%),
+        radial-gradient(circle at 12% 65%, rgba(0, 30, 110, 0.45), transparent 55%);
+      background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
+    }
+
+    ::selection {
+      background: var(--white);
+      color: var(--bg);
+    }
+
+    a {
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(100% - 2.5rem, var(--maxw));
+      margin-inline: auto;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      letter-spacing: -0.01em;
+    }
+
+    /* Header / Nav */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(0, 68, 180, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand-wordmark {
+      height: 26px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-fallback {
+      font-family: var(--mono);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--line-strong);
+    }
+
+    .brand-tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ice);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.68rem;
+      border-radius: 4px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ice);
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--line);
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-cta {
+      background: var(--white) !important;
+      color: var(--bg) !important;
+      font-weight: 700 !important;
+      border-color: var(--white) !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--ice) !important;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      color: var(--white);
+      border-radius: 4px;
+      padding: 0.45rem 0.6rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 4.8rem 0 4.2rem;
+      border-bottom: 1px solid var(--line-faint);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .terminal-prompt {
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      color: var(--ice);
+      margin: 0 0 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0, 26, 74, 0.5);
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.8rem;
+      border-radius: 4px;
+    }
+
+    .terminal-prompt .prompt-symbol { color: var(--cyan); font-weight: 700; }
+
+    .cursor {
+      display: inline-block;
+      width: 0.58ch;
+      height: 1.1em;
+      background: var(--white);
+      vertical-align: text-bottom;
+      animation: blink 1.15s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero h1 {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: clamp(2.55rem, 5.4vw, 4.55rem);
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      margin: 0 0 1.35rem;
+      color: var(--white);
+    }
+
+    .hero h1 .muted-line {
+      display: block;
+      color: var(--ice);
+      font-weight: 500;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+      color: var(--ice);
+      max-width: 54ch;
+      margin: 0 0 2rem;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-family: var(--sans);
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 0.82rem 1.25rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--bg);
+      border-color: var(--white);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: var(--ice);
+      border-color: var(--ice);
+      color: var(--bg-deep);
+    }
+
+    .btn-outline {
+      background: rgba(0, 32, 92, 0.25);
+      color: var(--white);
+      border-color: var(--line-strong);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--white);
+    }
+
+    .btn-small {
+      padding: 0.52rem 0.82rem;
+      font-size: 0.82rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--line-faint);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--sky);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 420px;
+    }
+
+    .hero-orb {
+      width: min(100%, 500px);
+      height: auto;
+      filter: drop-shadow(0 0 36px rgba(140, 224, 255, 0.22));
+      animation: orbFloat 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbFloat {
+      from { transform: translateY(-6px) rotate(-0.4deg); }
+      to { transform: translateY(8px) rotate(0.4deg); }
+    }
+
+    .floating-chip {
+      position: absolute;
+      background: rgba(0, 24, 70, 0.84);
+      border: 1px solid var(--line-strong);
+      padding: 0.5rem 0.72rem;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ice);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+    }
+
+    .floating-chip .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 8px var(--lime);
+      flex-shrink: 0;
+    }
+
+    .chip-1 { top: 8%; left: -4%; }
+    .chip-2 { top: 30%; right: -2%; }
+    .chip-3 { bottom: 20%; left: 0%; }
+    .chip-4 { bottom: 5%; right: 4%; }
+
+    /* Sections */
+    section, .project-section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--line-faint);
+    }
+
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin: 0 0 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin: 0 0 1rem;
+      font-weight: 700;
+    }
+
+    .section-intro {
+      color: var(--ice);
+      max-width: 68ch;
+      font-size: 1.02rem;
+      margin: 0 0 2.4rem;
+    }
+
+    /* Programme Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.25rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .stat-value {
+      font-family: var(--mono);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 0.45rem;
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      color: var(--ice);
+    }
+
+    /* Project overview cards */
+    .project-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin-top: 1rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--white);
+      box-shadow: var(--shadow);
+      text-decoration: none;
+    }
+
+    .project-card-thumb {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      object-fit: cover;
+      background: #00388F;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project-card-body {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+
+    .project-card-kicker {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .project-card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .project-card-desc {
+      font-size: 0.86rem;
+      color: var(--ice);
+      margin: 0;
+      flex: 1;
+    }
+
+    .project-card-cta {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.35rem;
+    }
+
+    /* Project detail blocks */
+    .project-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.2rem;
+      margin-bottom: 1.8rem;
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project-header h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0.25rem 0 0.6rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.03em;
+      padding: 0.26rem 0.55rem;
+      border-radius: 3px;
+      border: 1px solid var(--line-strong);
+      background: rgba(0, 28, 80, 0.6);
+      color: var(--ice);
+      white-space: nowrap;
+    }
+
+    .badge.badge-solid {
+      background: var(--white);
+      color: var(--bg);
+      border-color: var(--white);
+      font-weight: 700;
+    }
+
+    .badge.badge-success {
+      border-color: rgba(168, 255, 158, 0.65);
+      color: var(--lime);
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .project-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+      gap: 1.8rem;
+      align-items: start;
+      margin-bottom: 2rem;
+    }
+
+    .project-summary {
+      font-size: 1rem;
+      color: var(--ice);
+    }
+
+    .project-summary p { margin: 0 0 1rem; }
+
+    .arch-frame {
+      background: rgba(0, 24, 68, 0.72);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.85rem;
+      box-shadow: var(--shadow);
+    }
+
+    .arch-frame img {
+      width: 100%;
+      border-radius: 4px;
+      border: 1px solid var(--line-faint);
+      background: rgba(255, 255, 255, 0.04);
+      cursor: zoom-in;
+    }
+
+    .arch-caption {
+      margin: 0.65rem 0 0;
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--sky);
+      line-height: 1.45;
+    }
+
+    .highlight-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .highlight-panel h3 {
+      margin: 0 0 0.85rem;
+      font-size: 0.95rem;
+      font-family: var(--mono);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .highlight-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .highlight-list li {
+      display: flex;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      color: var(--ice);
+      line-height: 1.45;
+    }
+
+    .highlight-list svg {
+      flex-shrink: 0;
+      margin-top: 0.18rem;
+      color: var(--lime);
+    }
+
+    /* Evidence gallery */
+    .gallery-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.8rem;
+      margin: 2.2rem 0 1rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--line-faint);
+    }
+
+    .gallery-header h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .gallery-header span {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--sky);
+    }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .evidence-card {
+      background: rgba(0, 24, 68, 0.68);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .evidence-card:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
+    }
+
+    .evidence-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--line-faint);
+      background: #002766;
+      cursor: zoom-in;
+    }
+
+    .evidence-card figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--sky);
+      line-height: 1.45;
+    }
+
+    .evidence-card .file-tag {
+      margin-top: 0.35rem;
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      color: rgba(230, 244, 255, 0.65);
+      word-break: break-all;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(0, 24, 68, 0.65);
+      margin: 1.2rem 0 1.6rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 620px;
+    }
+
+    th, td {
+      padding: 0.78rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--line-faint);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(0, 40, 115, 0.55);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    td code, p code, li code {
+      font-family: var(--mono);
+      font-size: 0.84em;
+      background: rgba(0, 26, 74, 0.75);
+      border: 1px solid var(--line-faint);
+      padding: 0.12rem 0.34rem;
+      border-radius: 3px;
+      color: var(--ice);
+    }
+
+    /* Matrix & Reports */
+    .reports-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .report-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .report-card h3 {
+      margin: 0;
+      font-size: 1.12rem;
+    }
+
+    .report-meta {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--sky);
+    }
+
+    .report-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: auto;
+      padding-top: 0.4rem;
+    }
+
+    /* Callout / Disclaimer */
+    .callout {
+      background: rgba(0, 26, 74, 0.74);
+      border: 1px solid var(--line-strong);
+      border-left: 3px solid var(--cyan);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.4rem;
+      margin-top: 1.8rem;
+    }
+
+    .callout h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1rem;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--cyan);
+    }
+
+    .callout p {
+      margin: 0;
+      color: var(--ice);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-darker);
+      border-top: 1px solid var(--line);
+      padding: 3.2rem 0 2.2rem;
+      color: var(--sky);
+      font-size: 0.88rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-title {
+      color: var(--white);
+      font-weight: 700;
+      margin: 0 0 0.65rem;
+      font-size: 1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .footer-links a {
+      color: var(--sky);
+      text-decoration: none;
+      font-size: 0.86rem;
+    }
+
+    .footer-links a:hover { color: var(--white); text-decoration: underline; }
+
+    .footer-bottom {
+      border-top: 1px solid var(--line-faint);
+      padding-top: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.8rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: rgba(185, 230, 255, 0.8);
+    }
+
+    /* Modals (PDF.js + Lightbox) */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 12, 38, 0.86);
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-panel {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, 100%);
+      max-height: 92vh;
+      background: #002C77;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .pdf-panel { height: 92vh; }
+
+    .modal-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      padding: 0.85rem 1.1rem;
+      background: rgba(0, 20, 58, 0.92);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-title-wrap h3 {
+      margin: 0.15rem 0 0;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .mono-tag {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+
+    .pdf-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .tool-btn, .icon-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 0.36rem 0.58rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .tool-btn:hover, .icon-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .mono-small {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ice);
+      padding: 0 0.25rem;
+    }
+
+    .pdf-status {
+      padding: 1.2rem 1.4rem;
+      background: rgba(0, 18, 52, 0.9);
+      color: var(--ice);
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .pdf-status.error {
+      border-left: 3px solid var(--amber);
+    }
+
+    .pdf-pages {
+      flex: 1;
+      overflow: auto;
+      padding: 1.2rem;
+      background: #001B4D;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .pdf-page-canvas {
+      max-width: 100%;
+      height: auto;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      border-radius: 2px;
+    }
+
+    .pdf-fallback-frame {
+      width: 100%;
+      height: 70vh;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #fff;
+    }
+
+    /* Lightbox */
+    .lightbox-panel {
+      width: min(1180px, 100%);
+      max-height: 92vh;
+      background: #001C53;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .lightbox-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      overflow: auto;
+    }
+
+    .lightbox-body img {
+      max-height: 72vh;
+      width: auto;
+      max-width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #002766;
+    }
+
+    .lightbox-caption {
+      text-align: center;
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--ice);
+      max-width: 80ch;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    /* Image fallback */
+    .img-fallback {
+      border: 1px dashed var(--line-strong);
+      background: rgba(0, 26, 74, 0.8);
+      aspect-ratio: 16 / 10;
+      object-fit: contain !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 360px; order: -1; }
+      .project-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .project-layout { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .reports-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 1rem;
+        right: 1rem;
+        background: #002F80;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        padding: 0.65rem;
+        flex-direction: column;
+        align-items: stretch;
+        box-shadow: var(--shadow);
+      }
+      .nav-links.open { display: flex; }
+      .mobile-toggle { display: inline-flex; }
+      .project-cards { grid-template-columns: 1fr; }
+      .hero { padding-top: 3rem; }
+      .floating-chip { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .pdf-toolbar { width: 100%; justify-content: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .cursor, .hero-orb { animation: none; }
+      .project-card, .evidence-card, .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="#overview" aria-label="Cloud Security Pilot Internship home">
+        <img
+          class="brand-wordmark"
+          src="./images/lc-logo-wordmark.png"
+          alt="LearnCyber Academy wordmark"
+          data-fallback="../images/lc-logo-wordmark.png"
+          onerror="handleBrandLogoError(this)"
+        >
+        <span class="brand-fallback" id="brand-fallback">LEARNCYBER</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-tag">Cloud Security Pilot · UK</span>
+      </a>
+
+      <button class="mobile-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <ul class="nav-links" id="primary-nav">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#task-1">T1 Web</a></li>
+        <li><a href="#task-2">T2 IAM</a></li>
+        <li><a href="#task-3">T3 Network</a></li>
+        <li><a href="#task-4">T4 Storage/DB</a></li>
+        <li><a href="#matrix">Matrix</a></li>
+        <li><a href="#reports">Reports</a></li>
+        <li><a href="#author">Author</a></li>
+        <li><a class="nav-cta" href="#reports">PDF Reports</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="overview">
+      <div class="container hero-grid">
+        <div>
+          <p class="terminal-prompt mono">
+            <span class="prompt-symbol">$</span> ./init --program "cloud-security-pilot" --academy "LearnCyber UK" <span class="cursor" aria-hidden="true"></span>
+          </p>
+          <h1>
+            CLOUD SECURITY<br>
+            <span class="muted-line">pilot internship</span>
+          </h1>
+          <p class="hero-lead">
+            A 4-week hands-on AWS Cloud Security portfolio delivered with <strong>LearnCyber Academy, UK</strong> (November–December 2026). From hardened public web hosting and IAM least privilege to two-tier VPC segmentation and encrypted private storage &amp; databases — built in sandboxed AWS accounts, verified with original evidence, and documented in full technical reports.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              Explore the 4 Projects
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a class="btn btn-outline" href="#reports">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              View Full Reports
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Executed by Jeffrey Obi
+            </span>
+            <span>4 Weeks · 4 Projects</span>
+            <span>AWS Sandbox Verified</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <svg id="hero-orb" class="hero-orb" viewBox="0 0 520 520" role="img" aria-label="Dithered dot-matrix cloud security sphere"></svg>
+          <div class="floating-chip chip-1"><span class="dot"></span> 0 Inbound SSH Ports</div>
+          <div class="floating-chip chip-2"><span class="dot"></span> IAM Least Privilege</div>
+          <div class="floating-chip chip-3"><span class="dot"></span> TLSv1.2 Enforced</div>
+          <div class="floating-chip chip-4"><span class="dot"></span> SSE-S3 + KMS Encrypted</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMME OVERVIEW / STATS -->
+    <section id="programme">
+      <div class="container">
+        <p class="section-eyebrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          00 // Programme Dossier
+        </p>
+        <h2 class="section-title">Cloud Security Pilot Internship — LearnCyber Academy, UK</h2>
+        <p class="section-intro">
+          A paced 4-week programme focused on practical cloud defence inside AWS. Every task was executed in a temporarily provisioned virtual sandbox account, documented with architecture diagrams, control justifications, and original console/CLI evidence.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">04</div>
+            <div class="stat-label">AWS Security Projects completed across 4 weekly releases</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">100%</div>
+            <div class="stat-label">Sandbox-verified configurations with original screenshots</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">04</div>
+            <div class="stat-label">Full PDF technical reports with in-browser PDF.js viewer</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">3 + 1</div>
+            <div class="stat-label">Role-based IAM groups + retirement of shared full-access group</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS QUICK GRID -->
+    <section id="projects">
+      <div class="container">
+        <p class="section-eyebrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          01 // Project Portfolio
+        </p>
+        <h2 class="section-title">Four-Week AWS Security Progression</h2>
+        <p class="section-intro">
+          Each project builds on the previous tier: securing a public workload, enforcing role-based identity, isolating network tiers, and protecting data at rest and in transit.
+        </p>
+
+        <div class="project-cards">
+          <a class="project-card" href="#task-1">
+            <img
+              class="project-card-thumb"
+              src="./images/thumb-task-1.png"
+              alt="Week 1 Task 1 thumbnail — Secure Web Server"
+              data-fallback="./task-1/images/project-architecture.png"
+              data-second-fallback="../task-1/images/project-architecture.png"
+              onerror="handleImageError(this, 'Week 1 · Secure Web Server')"
+              loading="lazy"
+            >
+            <div class="project-card-body">
+              <span class="project-card-kicker">Week 01 · 26 Nov 2026 · KP-101</span>
+              <h3 class="project-card-title">Launch &amp; Secure a Web Server</h3>
+              <p class="project-card-desc">Public HTTP landing page with zero inbound SSH, Session Manager administration, and finance tags.</p>
+              <span class="project-card-cta">Read case study →</span>
+            </div>
+          </a>
+
+          <a class="project-card" href="#task-2">
+            <img
+              class="project-card-thumb"
+              src="./images/thumb-task-2.png"
+              alt="Week 2 Task 2 thumbnail — IAM Least Privilege"
+              data-fallback="./task-2/images/task-2-project-architecture.png"
+              data-second-fallback="../task-2/images/task-2-project-architecture.png"
+              onerror="handleImageError(this, 'Week 2 · IAM Least Privilege')"
+              loading="lazy"
+            >
+            <div class="project-card-body">
+              <span class="project-card-kicker">Week 02 · 01 Dec 2026</span>
+              <h3 class="project-card-title">Set Up Users &amp; Groups with Least Privilege</h3>
+              <p class="project-card-desc">Three role groups, named users, permissions boundary, simulator proof, and deletion of legacy full access.</p>
+              <span class="project-card-cta">Read case study →</span>
+            </div>
+          </a>
+
+          <a class="project-card" href="#task-3">
+            <img
+              class="project-card-thumb"
+              src="./images/thumb-task-3.png"
+              alt="Week 3 Task 3 thumbnail — Two-Tier Network"
+              data-fallback="./task-3/images/task-3-project-architecture.png"
+              data-second-fallback="../task-3/images/task-3-project-architecture.png"
+              onerror="handleImageError(this, 'Week 3 · Two-Tier Network')"
+              loading="lazy"
+            >
+            <div class="project-card-body">
+              <span class="project-card-kicker">Week 03 · 06 Dec 2026</span>
+              <h3 class="project-card-title">Build a Two-Tier Network</h3>
+              <p class="project-card-desc">Custom VPC, public/private subnets, SG chaining on port 8080, isolation proof, and temporary NAT teardown.</p>
+              <span class="project-card-cta">Read case study →</span>
+            </div>
+          </a>
+
+          <a class="project-card" href="#task-4">
+            <img
+              class="project-card-thumb"
+              src="./images/thumb-task-4.png"
+              alt="Week 4 Task 4 thumbnail — Secure Storage & Private DB"
+              data-fallback="./task-4/images/project-architecture.png"
+              data-second-fallback="../task-4/images/project-architecture.png"
+              onerror="handleImageError(this, 'Week 4 · Secure Storage & DB')"
+              loading="lazy"
+            >
+            <div class="project-card-body">
+              <span class="project-card-kicker">Week 04 · 13 Dec 2026 · Kente Pay</span>
+              <h3 class="project-card-title">Secure Storage &amp; a Private Database</h3>
+              <p class="project-card-desc">TLS-only versioned S3 bucket, encrypted private RDS PostgreSQL, TLS verification, and encrypted EBS volume.</p>
+              <span class="project-card-cta">Read case study →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TASK 1 -->
+    <article class="project-section" id="task-1">
+      <div class="container">
+        <div class="project-header">
+          <div>
+            <p class="section-eyebrow">Week 01 // Task 01 · 26 November 2026 · Ticket KP-101</p>
+            <h2>Launch &amp; Secure a Web Server</h2>
+            <div class="badge-row">
+              <span class="badge badge-solid">Verified</span>
+              <span class="badge">Amazon EC2</span>
+              <span class="badge">Systems Manager</span>
+              <span class="badge">IAM Instance Profile</span>
+              <span class="badge">Security Groups</span>
+              <span class="badge">Resource Tagging</span>
+            </div>
+          </div>
+          <div class="project-actions">
+            <a class="btn btn-outline btn-small" href="./task-1/README.md" target="_blank" rel="noopener">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              README.md
+            </a>
+            <a class="btn btn-outline btn-small" href="./task-1/docs/Cloud%20Security%20Pilot%20Week%201%2C%20Task%201%20%E2%80%94%20Launch%20%26%20Secure%20a%20Web%20Server.pdf" download>
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download PDF
+            </a>
+            <button
+              class="btn btn-primary btn-small"
+              type="button"
+              data-pdf-url="./task-1/docs/Cloud%20Security%20Pilot%20Week%201%2C%20Task%201%20%E2%80%94%20Launch%20%26%20Secure%20a%20Web%20Server.pdf"
+              data-pdf-title="Week 1 · Task 1 — Launch &amp; Secure a Web Server"
+              data-pdf-download="Cloud Security Pilot Week 1, Task 1 — Launch & Secure a Web Server.pdf"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              View with PDF.js
+            </button>
+          </div>
+        </div>
+
+        <div class="project-layout">
+          <div class="project-summary">
+            <p>
+              <strong>Objective (Ticket KP-101):</strong> Marketing required a test landing page reachable over the public web by Friday, Security required that the server could not be administered from the internet, and Finance required ownership tags for cost allocation.
+            </p>
+            <p>
+              An Amazon Linux <code>t3.micro</code> EC2 instance (<code>kp-101-web</code>) was launched with <strong>no SSH key pair</strong> in the provided VPC (<code>vpc-09f3225d76139f47a</code>) and public subnet (<code>subnet-02b2846f43541b1d6</code>). EC2 user data bootstrapped Apache <code>httpd</code> and published the personalized KP-101 landing page. Inbound HTTP (TCP 80) was retained while inbound SSH (TCP 22) was deleted from security group <code>sg-04512167b818e5053</code>. Administrative access is handled exclusively through <strong>AWS Systems Manager Session Manager</strong> using an attached IAM instance profile, providing logged, IAM-controlled back-end access with zero open admin ports.
+            </p>
+          </div>
+
+          <figure class="arch-frame" style="margin:0;">
+            <img
+              src="./task-1/images/project-architecture.png"
+              alt="Task 1 KP-101 secure web server architecture diagram"
+              data-fallback="../task-1/images/project-architecture.png"
+              onerror="handleImageError(this, 'Week 1 Architecture: Public HTTP, blocked SSH, Session Manager')"
+            >
+            <figcaption class="arch-caption">
+              Public HTTP ingress to <code>kp-101-web</code> over TCP 80; SSH blocked; administrative shell routed via Session Manager and IAM instance profile.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="highlight-panel">
+          <h3>Security Controls Implemented</h3>
+          <ul class="highlight-list">
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>No SSH Key Pair:</strong> Eliminates long-lived key-based remote login from the internet.</span>
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Admin Port Closed:</strong> Removed inbound TCP 22 from <code>sg-04512167b818e5053</code> while preserving HTTP port 80 for the landing page.</span>
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Session Manager Access:</strong> Auditable, IAM-controlled shell access via instance profile <code>lab-web-pn7e3860qjh6k4p0ry5pb3n82n8k1r6d</code>.</span>
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Bootstrapped Web Tier:</strong> User data installs Apache <code>httpd</code>, writes the KP-101 landing page, and starts/enables the service.</span>
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Finance &amp; Governance Tags:</strong> <code>Name=kp-101-web</code>, <code>Owner=Jeffrey Obi</code>, <code>Environment=test</code>, <code>Ticket=KP-101</code>.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="callout">
+          <h3>Change Record &amp; Residual Risk</h3>
+          <p>
+            Verified page reachability in browser over public IPv4 and confirmed <code>httpd</code> <code>active (running)</code> via Session Manager. <strong>Residual risk:</strong> the site is served over HTTP without TLS, and uses an existing shared security group; production would add HTTPS/TLS termination and tighter egress controls.
+          </p>
+        </div>
+
+        <div class="gallery-header">
+          <h3>Evidence Gallery — Week 1</h3>
+          <span>Click any screenshot to inspect in Lightbox</span>
+        </div>
+
+        <div class="evidence-grid">
+          <figure class="evidence-card">
+            <img src="./task-1/images/step2-ec2-launch-summary.png" alt="EC2 launch summary" data-fallback="../task-1/images/step2-ec2-launch-summary.png" onerror="handleImageError(this, 'EC2 Launch Summary')" loading="lazy" data-caption="EC2 launch configuration: kp-101-web, Amazon Linux, t3.micro, no key pair.">
+            <figcaption>EC2 launch configuration: kp-101-web, Amazon Linux, t3.micro, no key pair.</figcaption>
+            <div class="file-tag">step2-ec2-launch-summary.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-1/images/step3-ec2-network-settings.png" alt="EC2 network settings" data-fallback="../task-1/images/step3-ec2-network-settings.png" onerror="handleImageError(this, 'EC2 Network Settings')" loading="lazy" data-caption="Target VPC, public subnet, auto-assigned public IPv4, and existing security group.">
+            <figcaption>Target VPC, public subnet, auto-assigned public IPv4, and existing security group.</figcaption>
+            <div class="file-tag">step3-ec2-network-settings.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-1/images/step4a-instance-details-iam-instance-profile.png" alt="IAM instance profile attached" data-fallback="../task-1/images/step4a-instance-details-iam-instance-profile.png" onerror="handleImageError(this, 'IAM Instance Profile')" loading="lazy" data-caption="IAM instance profile attached to kp-101-web for Session Manager access.">
+            <figcaption>IAM instance profile attached to kp-101-web for Session Manager access.</figcaption>
+            <div class="file-tag">step4a-instance-details-iam-instance-profile.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-1/images/step4b-instance-details-user-data-script.png" alt="User data script" data-fallback="../task-1/images/step4b-instance-details-user-data-script.png" onerror="handleImageError(this, 'User Data Script')" loading="lazy" data-caption="User data script installing httpd and publishing the KP-101 landing page.">
+            <figcaption>User data script installing httpd and publishing the KP-101 landing page.</figcaption>
+            <div class="file-tag">step4b-instance-details-user-data-script.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-1/images/step4c-instance-summary.png" alt="Instance summary" data-fallback="../task-1/images/step4c-instance-summary.png" onerror="handleImageError(this, 'Instance Summary')" loading="lazy" data-caption="Running instance summary showing main configuration details.">
+            <figcaption>Running instance summary showing main configuration details.</figcaption>
+            <div class="file-tag">step4c-instance-summary.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-1/images/step4d-browser-page.png" alt="KP-101 page in browser" data-fallback="../task-1/images/step4d-browser-page.png" onerror="handleImageError(this, 'KP-101 Page in Browser')" loading="lazy" data-caption="Personalized KP-101 landing page served in browser over public IPv4 (HTTP).">
+            <figcaption>Personalized KP-101 landing page served in browser over public IPv4 (HTTP).</figcaption>
+            <div class="file-tag">step4d-browser-page.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-1/images/step5-session-manager-status.png" alt="Session Manager httpd status" data-fallback="../task-1/images/step5-session-manager-status.png" onerror="handleImageError(this, 'Session Manager Status')" loading="lazy" data-caption="Session Manager terminal confirming httpd active (running).">
+            <figcaption>Session Manager terminal confirming httpd active (running).</figcaption>
+            <div class="file-tag">step5-session-manager-status.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-1/images/step6a-inbound-rules-before.png" alt="Inbound rules before" data-fallback="../task-1/images/step6a-inbound-rules-before.png" onerror="handleImageError(this, 'Inbound Rules Before')" loading="lazy" data-caption="Inbound rules before hardening: TCP 22 and TCP 80 open to 0.0.0.0/0.">
+            <figcaption>Inbound rules before hardening: TCP 22 and TCP 80 open to 0.0.0.0/0.</figcaption>
+            <div class="file-tag">step6a-inbound-rules-before.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-1/images/step6b-inbound-rules-after.png" alt="Inbound rules after" data-fallback="../task-1/images/step6b-inbound-rules-after.png" onerror="handleImageError(this, 'Inbound Rules After')" loading="lazy" data-caption="Inbound rules after hardening: TCP 22 removed, TCP 80 retained.">
+            <figcaption>Inbound rules after hardening: TCP 22 removed, TCP 80 retained.</figcaption>
+            <div class="file-tag">step6b-inbound-rules-after.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-1/images/step7-instance-tags.png" alt="Instance tags" data-fallback="../task-1/images/step7-instance-tags.png" onerror="handleImageError(this, 'Instance Tags')" loading="lazy" data-caption="Final governance tags: Name, Owner, Environment=test, Ticket=KP-101.">
+            <figcaption>Final governance tags: Name, Owner, Environment=test, Ticket=KP-101.</figcaption>
+            <div class="file-tag">step7-instance-tags.png</div>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- TASK 2 -->
+    <article class="project-section" id="task-2">
+      <div class="container">
+        <div class="project-header">
+          <div>
+            <p class="section-eyebrow">Week 02 // Task 02 · 1 December 2026</p>
+            <h2>Set Up Users &amp; Groups with Least Privilege</h2>
+            <div class="badge-row">
+              <span class="badge badge-solid">Verified</span>
+              <span class="badge">AWS IAM</span>
+              <span class="badge">Inline Policies</span>
+              <span class="badge">Permissions Boundary</span>
+              <span class="badge">Policy Simulator</span>
+              <span class="badge">Zero Long-Lived Keys</span>
+            </div>
+          </div>
+          <div class="project-actions">
+            <a class="btn btn-outline btn-small" href="./task-2/README.md" target="_blank" rel="noopener">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              README.md
+            </a>
+            <a class="btn btn-outline btn-small" href="./task-2/docs/task2-setup-users-groups-least-privilege.pdf" download>
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download PDF
+            </a>
+            <button
+              class="btn btn-primary btn-small"
+              type="button"
+              data-pdf-url="./task-2/docs/task2-setup-users-groups-least-privilege.pdf"
+              data-pdf-title="Week 2 · Task 2 — Set Up Users &amp; Groups with Least Privilege"
+              data-pdf-download="task2-setup-users-groups-least-privilege.pdf"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              View with PDF.js
+            </button>
+          </div>
+        </div>
+
+        <div class="project-layout">
+          <div class="project-summary">
+            <p>
+              <strong>Objective:</strong> Replace a shared IAM group with unrestricted administrative access (<code>"Action": "*"</code>, <code>"Resource": "*"</code>, policy <code>kp-shared-full-access</code>) with three scoped, role-based groups and users so every action follows least privilege and remains traceable.
+            </p>
+            <p>
+              Three groups were created with dedicated inline policies: <strong>Developers</strong> (<code>developers-access</code>: EC2 instance lifecycle and read-only bucket access), <strong>Auditors</strong> (<code>auditors-access</code>: read-only EC2/S3/IAM describe and list), and <strong>Support</strong> (<code>support-access</code>: describe instances and reboot only). Named users <code>kp-developer</code>, <code>kp-auditor</code>, and <code>kp-support</code> were created with no console sign-in, no access keys, permissions boundary <code>LabBoundary</code>, and <code>Team</code>/<code>Owner</code> tags. IAM Policy Simulator tests confirmed allowed and denied actions per role; the shared group and its customer managed policy were deleted.
+            </p>
+          </div>
+
+          <figure class="arch-frame" style="margin:0;">
+            <img
+              src="./task-2/images/task-2-project-architecture.png"
+              alt="Task 2 IAM architecture diagram"
+              data-fallback="../task-2/images/task-2-project-architecture.png"
+              onerror="handleImageError(this, 'Week 2 Architecture: IAM Groups, Users & Boundary')"
+            >
+            <figcaption class="arch-caption">
+              IAM architecture showing retirement of the shared full-access group, role-based group inheritance, and <code>LabBoundary</code> permissions boundary enforcement.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Identity / Group</th>
+                <th>Before</th>
+                <th>After</th>
+                <th>Permissions Boundary</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>SharedGroupName</code> (retired)</td>
+                <td>Full access (<code>Action: *</code>, <code>Resource: *</code>)</td>
+                <td><strong>Deleted</strong> along with <code>kp-shared-full-access</code></td>
+                <td>N/A</td>
+              </tr>
+              <tr>
+                <td><code>Developers</code> / <code>kp-developer</code></td>
+                <td>Inherited full access</td>
+                <td>EC2 <code>Describe/Start/Stop/RebootInstances</code> + S3 <code>ListBucket/GetObject</code></td>
+                <td><code>LabBoundary</code></td>
+              </tr>
+              <tr>
+                <td><code>Auditors</code> / <code>kp-auditor</code></td>
+                <td>Inherited full access</td>
+                <td>Read-only EC2 <code>Describe*</code>, S3 <code>List/GetBucket*</code>, IAM <code>Get*/List*</code></td>
+                <td><code>LabBoundary</code></td>
+              </tr>
+              <tr>
+                <td><code>Support</code> / <code>kp-support</code></td>
+                <td>Inherited full access</td>
+                <td>EC2 <code>DescribeInstances</code> and <code>RebootInstances</code> only</td>
+                <td><code>LabBoundary</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="highlight-panel">
+          <h3>Least-Privilege Highlights</h3>
+          <ul class="highlight-list">
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Baseline Audited:</strong> Full-access shared group policy recorded before change (<code>Action: *</code>, <code>Resource: *</code>).</span>
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Default Deny:</strong> Each role receives only needed actions; all unspecified actions are implicitly denied.</span>
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>No Long-Lived Credentials:</strong> Users have no console passwords and no access keys.</span>
+            </li>
+            <li>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Simulator Proof:</strong> Allowed/denied tests for every user (e.g., <code>kp-developer</code> allowed <code>ec2:StopInstances</code>, denied <code>s3:PutObject</code>).</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="gallery-header">
+          <h3>Evidence Gallery — Week 2</h3>
+          <span>Click any screenshot to inspect in Lightbox</span>
+        </div>
+
+        <div class="evidence-grid">
+          <figure class="evidence-card">
+            <img src="./task-2/images/step1-shared-group-policy.png" alt="Shared group policy baseline" data-fallback="../task-2/images/step1-shared-group-policy.png" onerror="handleImageError(this, 'Shared Group Policy Baseline')" loading="lazy" data-caption="Baseline audit of the shared group showing unrestricted full administrative access.">
+            <figcaption>Baseline audit of the shared group showing unrestricted full administrative access.</figcaption>
+            <div class="file-tag">step1-shared-group-policy.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-2/images/step3a-developers-group-with-access-policy.png" alt="Developers group inline policy" data-fallback="../task-2/images/step3a-developers-group-with-access-policy.png" onerror="handleImageError(this, 'Developers Group Policy')" loading="lazy" data-caption="Developers group with inline policy for EC2 instance management and read-only bucket access.">
+            <figcaption>Developers group with inline policy for EC2 instance management and read-only bucket access.</figcaption>
+            <div class="file-tag">step3a-developers-group-with-access-policy.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-2/images/step3b-auditors-group-with-access-policy.png" alt="Auditors group inline policy" data-fallback="../task-2/images/step3b-auditors-group-with-access-policy.png" onerror="handleImageError(this, 'Auditors Group Policy')" loading="lazy" data-caption="Auditors group with inline read-only policy across EC2, S3, and IAM.">
+            <figcaption>Auditors group with inline read-only policy across EC2, S3, and IAM.</figcaption>
+            <div class="file-tag">step3b-auditors-group-with-access-policy.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-2/images/step3c-support-group-with-access-policy.png" alt="Support group inline policy" data-fallback="../task-2/images/step3c-support-group-with-access-policy.png" onerror="handleImageError(this, 'Support Group Policy')" loading="lazy" data-caption="Support group with narrowly scoped describe and reboot permissions.">
+            <figcaption>Support group with narrowly scoped describe and reboot permissions.</figcaption>
+            <div class="file-tag">step3c-support-group-with-access-policy.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-2/images/step4-users-list.png" alt="IAM users list" data-fallback="../task-2/images/step4-users-list.png" onerror="handleImageError(this, 'IAM Users List')" loading="lazy" data-caption="Named IAM users mapped to role groups, protected by permissions boundaries and ownership tags.">
+            <figcaption>Named IAM users mapped to role groups, protected by permissions boundaries and ownership tags.</figcaption>
+            <div class="file-tag">step4-users-list.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-2/images/step5a-kp-developer-policy-simulator-1.png" alt="kp-developer simulator allowed" data-fallback="../task-2/images/step5a-kp-developer-policy-simulator-1.png" onerror="handleImageError(this, 'kp-developer Simulator Allowed')" loading="lazy" data-caption="Policy Simulator confirming kp-developer is allowed to stop EC2 instances.">
+            <figcaption>Policy Simulator confirming kp-developer is allowed to stop EC2 instances.</figcaption>
+            <div class="file-tag">step5a-kp-developer-policy-simulator-1.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-2/images/step5b-kp-developer-policy-simulator-2.png" alt="kp-developer simulator denied" data-fallback="../task-2/images/step5b-kp-developer-policy-simulator-2.png" onerror="handleImageError(this, 'kp-developer Simulator Denied')" loading="lazy" data-caption="Policy Simulator confirming kp-developer is denied S3 PutObject access.">
+            <figcaption>Policy Simulator confirming kp-developer is denied S3 PutObject access.</figcaption>
+            <div class="file-tag">step5b-kp-developer-policy-simulator-2.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-2/images/step5c-kp-auditor-policy-simulator-1.png" alt="kp-auditor simulator" data-fallback="../task-2/images/step5c-kp-auditor-policy-simulator-1.png" onerror="handleImageError(this, 'kp-auditor Simulator')" loading="lazy" data-caption="Policy Simulator verification for kp-auditor read-only access versus mutating actions.">
+            <figcaption>Policy Simulator verification for kp-auditor read-only access versus mutating actions.</figcaption>
+            <div class="file-tag">step5c-kp-auditor-policy-simulator-1.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-2/images/step5d-kp-support-policy-simulator-1.png" alt="kp-support simulator" data-fallback="../task-2/images/step5d-kp-support-policy-simulator-1.png" onerror="handleImageError(this, 'kp-support Simulator')" loading="lazy" data-caption="Policy Simulator verification for kp-support reboot allowance versus stop denial.">
+            <figcaption>Policy Simulator verification for kp-support reboot allowance versus stop denial.</figcaption>
+            <div class="file-tag">step5d-kp-support-policy-simulator-1.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-2/images/step6-shared-group-policy-removed.png" alt="Shared group and policy removed" data-fallback="../task-2/images/step6-shared-group-policy-removed.png" onerror="handleImageError(this, 'Shared Group Policy Removed')" loading="lazy" data-caption="Legacy shared group and kp-shared-full-access customer managed policy deleted.">
+            <figcaption>Legacy shared group and kp-shared-full-access customer managed policy deleted.</figcaption>
+            <div class="file-tag">step6-shared-group-policy-removed.png</div>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- TASK 3 -->
+    <article class="project-section" id="task-3">
+      <div class="container">
+        <div class="project-header">
+          <div>
+            <p class="section-eyebrow">Week 03 // Task 03 · 6 December 2026</p>
+            <h2>Build a Two-Tier Network</h2>
+            <div class="badge-row">
+              <span class="badge badge-solid">Verified</span>
+              <span class="badge">Amazon VPC</span>
+              <span class="badge">Route Tables</span>
+              <span class="badge">Security Group Chaining</span>
+              <span class="badge">NAT Gateway Validation</span>
+              <span class="badge">Cost-Aware Teardown</span>
+            </div>
+          </div>
+          <div class="project-actions">
+            <a class="btn btn-outline btn-small" href="./task-3/README.md" target="_blank" rel="noopener">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              README.md
+            </a>
+            <a class="btn btn-outline btn-small" href="./task-3/docs/task3-build-a-two-tier-network.pdf" download>
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download PDF
+            </a>
+            <button
+              class="btn btn-primary btn-small"
+              type="button"
+              data-pdf-url="./task-3/docs/task3-build-a-two-tier-network.pdf"
+              data-pdf-title="Week 3 · Task 3 — Build a Two-Tier Network"
+              data-pdf-download="task3-build-a-two-tier-network.pdf"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              View with PDF.js
+            </button>
+          </div>
+        </div>
+
+        <div class="project-layout">
+          <div class="project-summary">
+            <p>
+              <strong>Objective (Kente Pay):</strong> Build a two-tier AWS network from scratch where the web tier is reachable from the internet and the payment API application tier is unreachable from the internet.
+            </p>
+            <p>
+              A custom VPC <code>kp-103-vpc</code> (<code>10.0.0.0/16</code>) was split into <code>public-web</code> (<code>10.0.1.0/24</code>) and <code>private-app</code> (<code>10.0.2.0/24</code>) in the same Availability Zone. Internet Gateway <code>kp-103-igw</code> routes <code>0.0.0.0/0</code> only from the <code>public</code> route table associated with <code>public-web</code>; the main <code>private</code> route table has no internet route. Security group <code>web</code> allows inbound HTTP 80, while <code>app</code> allows TCP 8080 only from the <code>web</code> security group. <code>kp-web</code> reaches <code>kp-app</code> on port 8080 inside the VPC, while external browser access to the private IP fails. A temporary NAT Gateway (<code>kp-103-nat</code>) and Elastic IP proved outbound-only HTTPS access from <code>kp-app</code>, then were deleted/released.
+            </p>
+          </div>
+
+          <figure class="arch-frame" style="margin:0;">
+            <img
+              src="./task-3/images/task-3-project-architecture.png"
+              alt="Task 3 two-tier VPC architecture diagram"
+              data-fallback="../task-3/images/task-3-project-architecture.png"
+              onerror="handleImageError(this, 'Week 3 Architecture: Two-Tier VPC Network')"
+            >
+            <figcaption class="arch-caption">
+              Two-tier VPC architecture (10.0.0.0/16) showing public HTTP ingress via the Internet Gateway, local-only private routing, security-group-chained port 8080 access to the payment API, temporary NAT gateway, and Session Manager administration without an open admin port.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="highlight-panel">
+          <h3>Traffic Flow Table</h3>
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Destination</th>
+                  <th>Port</th>
+                  <th>Reason</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Internet (<code>0.0.0.0/0</code>)</td>
+                  <td><code>kp-web</code></td>
+                  <td>TCP 80</td>
+                  <td>Customers load the website</td>
+                </tr>
+                <tr>
+                  <td><code>kp-web</code> (<code>web</code> SG)</td>
+                  <td><code>kp-app</code> (<code>app</code> SG)</td>
+                  <td>TCP 8080</td>
+                  <td>Web tier calls the payment API over the private network</td>
+                </tr>
+                <tr>
+                  <td><code>kp-app</code></td>
+                  <td>Internet (via temporary NAT Gateway)</td>
+                  <td>TCP 443</td>
+                  <td>Outbound updates/test request; NAT deleted after verification</td>
+                </tr>
+                <tr>
+                  <td>Session Manager (AWS)</td>
+                  <td><code>kp-web</code></td>
+                  <td>TCP 443 (outbound from instance)</td>
+                  <td>Administrative shell without inbound SSH</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="gallery-header">
+          <h3>Evidence Gallery — Week 3</h3>
+          <span>Click any screenshot to inspect in Lightbox</span>
+        </div>
+
+        <div class="evidence-grid">
+          <figure class="evidence-card">
+            <img src="./task-3/images/1-vpc-subnets.png" alt="VPC subnets" data-fallback="../task-3/images/1-vpc-subnets.png" onerror="handleImageError(this, 'VPC Subnets')" loading="lazy" data-caption="Custom VPC subnets showing public-web and private-app CIDR blocks.">
+            <figcaption>Custom VPC subnets showing public-web and private-app CIDR blocks.</figcaption>
+            <div class="file-tag">1-vpc-subnets.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-3/images/2a-public-route-table-showing-route.png" alt="Public route table route" data-fallback="../task-3/images/2a-public-route-table-showing-route.png" onerror="handleImageError(this, 'Public Route Table Route')" loading="lazy" data-caption="Public route table routing 0.0.0.0/0 to Internet Gateway kp-103-igw.">
+            <figcaption>Public route table routing 0.0.0.0/0 to Internet Gateway kp-103-igw.</figcaption>
+            <div class="file-tag">2a-public-route-table-showing-route.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-3/images/2b-public-route-table-public-web-subnet.png" alt="Public route table subnet association" data-fallback="../task-3/images/2b-public-route-table-public-web-subnet.png" onerror="handleImageError(this, 'Public Subnet Association')" loading="lazy" data-caption="Public route table associated exclusively with public-web.">
+            <figcaption>Public route table associated exclusively with public-web.</figcaption>
+            <div class="file-tag">2b-public-route-table-public-web-subnet.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-3/images/2c-private-route-table-showing-no-route.png" alt="Private route table no internet route" data-fallback="../task-3/images/2c-private-route-table-showing-no-route.png" onerror="handleImageError(this, 'Private Route Table No Internet Route')" loading="lazy" data-caption="Private (main) route table containing only local VPC routing.">
+            <figcaption>Private (main) route table containing only local VPC routing.</figcaption>
+            <div class="file-tag">2c-private-route-table-showing-no-route.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-3/images/2d-private-route-table-private-app-subnet.png" alt="Private route table subnet association" data-fallback="../task-3/images/2d-private-route-table-private-app-subnet.png" onerror="handleImageError(this, 'Private App Subnet Association')" loading="lazy" data-caption="private-app subnet implicitly inheriting the local-only private route table.">
+            <figcaption>private-app subnet implicitly inheriting the local-only private route table.</figcaption>
+            <div class="file-tag">2d-private-route-table-private-app-subnet.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-3/images/3a-web-security-inbound-rules.png" alt="Web security group inbound rules" data-fallback="../task-3/images/3a-web-security-inbound-rules.png" onerror="handleImageError(this, 'Web Security Group Rules')" loading="lazy" data-caption="Web security group allowing inbound HTTP port 80 from anywhere.">
+            <figcaption>Web security group allowing inbound HTTP port 80 from anywhere.</figcaption>
+            <div class="file-tag">3a-web-security-inbound-rules.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-3/images/3b-app-security-inbound-rules.png" alt="App security group inbound rules" data-fallback="../task-3/images/3b-app-security-inbound-rules.png" onerror="handleImageError(this, 'App Security Group Rules')" loading="lazy" data-caption="App security group allowing TCP port 8080 exclusively from the web security group.">
+            <figcaption>App security group allowing TCP port 8080 exclusively from the web security group.</figcaption>
+            <div class="file-tag">3b-app-security-inbound-rules.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-3/images/4-web-instance-summary.png" alt="kp-web instance summary" data-fallback="../task-3/images/4-web-instance-summary.png" onerror="handleImageError(this, 'kp-web Instance Summary')" loading="lazy" data-caption="kp-web instance summary showing public-web placement, public IPv4 address, and web security group.">
+            <figcaption>kp-web instance summary showing public-web placement, public IPv4 address, and web security group.</figcaption>
+            <div class="file-tag">4-web-instance-summary.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-3/images/5-app-instance-summary.png" alt="kp-app instance summary" data-fallback="../task-3/images/5-app-instance-summary.png" onerror="handleImageError(this, 'kp-app Instance Summary')" loading="lazy" data-caption="kp-app instance summary showing private-app placement, private-only IP addressing, and app security group.">
+            <figcaption>kp-app instance summary showing private-app placement, private-only IP addressing, and app security group.</figcaption>
+            <div class="file-tag">5-app-instance-summary.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-3/images/6a-web-instance-curl-output.png" alt="Web instance curl output" data-fallback="../task-3/images/6a-web-instance-curl-output.png" onerror="handleImageError(this, 'kp-web curl Output')" loading="lazy" data-caption="Session Manager terminal on kp-web confirming connectivity to the payment API listener on port 8080.">
+            <figcaption>Session Manager terminal on kp-web confirming connectivity to the payment API listener on port 8080.</figcaption>
+            <div class="file-tag">6a-web-instance-curl-output.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-3/images/6b-browser-timed-out.png" alt="Browser timeout on private IP" data-fallback="../task-3/images/6b-browser-timed-out.png" onerror="handleImageError(this, 'Browser Timeout Proof')" loading="lazy" data-caption="External browser failing to reach kp-app private IP, proving private tier isolation.">
+            <figcaption>External browser failing to reach kp-app private IP, proving private tier isolation.</figcaption>
+            <div class="file-tag">6b-browser-timed-out.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-3/images/7a-private-route-table-showing-route.png" alt="Temporary private NAT route" data-fallback="../task-3/images/7a-private-route-table-showing-route.png" onerror="handleImageError(this, 'Temporary NAT Route')" loading="lazy" data-caption="Private route table temporarily routing 0.0.0.0/0 to kp-103-nat for outbound validation.">
+            <figcaption>Private route table temporarily routing 0.0.0.0/0 to kp-103-nat for outbound validation.</figcaption>
+            <div class="file-tag">7a-private-route-table-showing-route.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-3/images/7b-app-server-session-manager-output.png" alt="Outbound HTTPS test from kp-app" data-fallback="../task-3/images/7b-app-server-session-manager-output.png" onerror="handleImageError(this, 'kp-app Outbound HTTPS Test')" loading="lazy" data-caption="Session Manager terminal on kp-app confirming outbound HTTPS connectivity via NAT Gateway.">
+            <figcaption>Session Manager terminal on kp-app confirming outbound HTTPS connectivity via NAT Gateway.</figcaption>
+            <div class="file-tag">7b-app-server-session-manager-output.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-3/images/7c-delete-nat-gateway-1.png" alt="NAT Gateway deletion confirmation" data-fallback="../task-3/images/7c-delete-nat-gateway-1.png" onerror="handleImageError(this, 'NAT Gateway Deletion')" loading="lazy" data-caption="Initiating deletion of the billable NAT Gateway kp-103-nat.">
+            <figcaption>Initiating deletion of the billable NAT Gateway kp-103-nat.</figcaption>
+            <div class="file-tag">7c-delete-nat-gateway-1.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-3/images/7d-delete-nat-gateway-2.png" alt="NAT Gateway deleted state" data-fallback="../task-3/images/7d-delete-nat-gateway-2.png" onerror="handleImageError(this, 'NAT Gateway Deleted')" loading="lazy" data-caption="NAT Gateway confirmed deleted.">
+            <figcaption>NAT Gateway confirmed deleted.</figcaption>
+            <div class="file-tag">7d-delete-nat-gateway-2.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-3/images/7e-release-elastic-ip.png" alt="Elastic IP released" data-fallback="../task-3/images/7e-release-elastic-ip.png" onerror="handleImageError(this, 'Elastic IP Released')" loading="lazy" data-caption="Temporary Elastic IP released to eliminate idle billing.">
+            <figcaption>Temporary Elastic IP released to eliminate idle billing.</figcaption>
+            <div class="file-tag">7e-release-elastic-ip.png</div>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- TASK 4 -->
+    <article class="project-section" id="task-4">
+      <div class="container">
+        <div class="project-header">
+          <div>
+            <p class="section-eyebrow">Week 04 // Task 04 · 13 December 2026 · Kente Pay</p>
+            <h2>Secure Storage &amp; a Private Database</h2>
+            <div class="badge-row">
+              <span class="badge badge-solid">Verified</span>
+              <span class="badge">Amazon S3</span>
+              <span class="badge">Amazon RDS PostgreSQL</span>
+              <span class="badge">AWS KMS</span>
+              <span class="badge">Amazon EBS</span>
+              <span class="badge">TLS Enforced</span>
+              <span class="badge">Terraform Provisioned</span>
+            </div>
+          </div>
+          <div class="project-actions">
+            <a class="btn btn-outline btn-small" href="./task-4/README.md" target="_blank" rel="noopener">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              README.md
+            </a>
+            <a class="btn btn-outline btn-small" href="./task-4/docs/task4-secure-storage-private-db.pdf" download>
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download PDF
+            </a>
+            <button
+              class="btn btn-primary btn-small"
+              type="button"
+              data-pdf-url="./task-4/docs/task4-secure-storage-private-db.pdf"
+              data-pdf-title="Week 4 · Task 4 — Secure Storage &amp; a Private Database"
+              data-pdf-download="task4-secure-storage-private-db.pdf"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              View with PDF.js
+            </button>
+          </div>
+        </div>
+
+        <div class="project-layout">
+          <div class="project-summary">
+            <p>
+              <strong>Objective (Kente Pay):</strong> Create private, encrypted, recoverable cloud storage for customer statements, a private encrypted PostgreSQL database reachable only by the application tier, and an encrypted disk attached to the application server.
+            </p>
+            <p>
+              An Amazon S3 statements bucket was configured with <strong>Block Public Access</strong>, <strong>Versioning</strong>, <strong>SSE-S3 default encryption</strong>, and a bucket policy explicitly denying any request where <code>aws:SecureTransport</code> is <code>false</code> (TLS-only). A deleted statement (<code>statement-002.csv</code>) was recovered while preserving the delete marker in version history. An encrypted RDS PostgreSQL instance (<code>kp-records</code>, <code>db.t3.micro</code>, 20 GiB gp3, <code>aws/rds</code> KMS key, Public access No) was placed in private subnets behind database security group <code>kp-records-db</code>, admitting port 5432 only from the application security group. From the application instance via Session Manager, a PostgreSQL TLS connection was verified (<code>ssl = t</code>, TLSv1.2 / <code>Connected. TLS in use: t</code>). A 1 GiB encrypted gp3 EBS volume (<code>aws/ebs</code>) was attached to the application instance, and a data protection summary table recorded controls and residual risk. The environment was provisioned in a personal AWS account using Terraform.
+            </p>
+          </div>
+
+          <figure class="arch-frame" style="margin:0;">
+            <img
+              src="./task-4/images/project-architecture.png"
+              alt="Task 4 secure storage and private database architecture diagram"
+              data-fallback="../task-4/images/project-architecture.png"
+              data-second-fallback="./task-4/images/task-4-project-architecture.png"
+              onerror="handleImageError(this, 'Week 4 Architecture: Secure Storage & Private Database')"
+            >
+            <figcaption class="arch-caption">
+              Internet blocked from S3; console/CloudShell reaches the statements bucket over TLS only; application instance connects to encrypted PostgreSQL on port 5432; encrypted 1 GiB gp3 EBS volume attached; personal IP rule removed in favor of application security group.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="highlight-panel">
+          <h3>Data Protection Summary</h3>
+          <div class="table-wrap" style="margin:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data store</th>
+                  <th>Encryption at rest</th>
+                  <th>Encryption in transit</th>
+                  <th>Who can access it</th>
+                  <th>How it is recovered</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Statements S3 bucket</strong><br><code>kp-statements-…</code></td>
+                  <td>SSE-S3 (AES-256), Block Public Access, Versioning enabled</td>
+                  <td>TLS-only bucket policy (<code>DenyInsecureTransport</code> when <code>aws:SecureTransport=false</code>)</td>
+                  <td>Only IAM principals permitted by policy; public blocked</td>
+                  <td>S3 Versioning: restore previous version while keeping delete marker in audit history</td>
+                </tr>
+                <tr>
+                  <td><strong>Records database</strong><br><code>kp-records</code> (RDS PostgreSQL)</td>
+                  <td>KMS <code>aws/rds</code>, 20 GiB gp3, private subnet group</td>
+                  <td>TLS verified via <code>psql</code> / <code>db-connection-test</code> (TLSv1.2, <code>ssl = t</code>)</td>
+                  <td>Only app security group on TCP 5432; Public access = No</td>
+                  <td>RDS automated backups / snapshots (production: enable deletion protection &amp; cross-region copies)</td>
+                </tr>
+                <tr>
+                  <td><strong>App EBS volume</strong><br>1 GiB gp3</td>
+                  <td>AWS managed key <code>aws/ebs</code></td>
+                  <td>Block storage attached inside instance boundary</td>
+                  <td>Attached only to the application EC2 instance</td>
+                  <td>EBS snapshots (production: scheduled snapshots &amp; restricted access)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout">
+          <h3>Residual Risk</h3>
+          <p>
+            Database master credentials are self-managed via Terraform variable rather than AWS Secrets Manager, and RDS deletion protection was disabled in the sandbox. For production: enable deletion protection, store/rotate credentials in Secrets Manager, tighten IAM bucket access, add CloudTrail/CloudWatch alerting for policy changes and failed TLS attempts, and protect keys with customer-managed KMS keys.
+          </p>
+        </div>
+
+        <div class="gallery-header">
+          <h3>Evidence Gallery — Week 4</h3>
+          <span>Click any screenshot to inspect in Lightbox</span>
+        </div>
+
+        <div class="evidence-grid">
+          <figure class="evidence-card">
+            <img src="./task-4/images/bucket-permissions-policy.png" alt="S3 permissions and TLS-only bucket policy" data-fallback="../task-4/images/bucket-permissions-policy.png" data-second-fallback="./task-4/images/step-4-bucket-permissions-policy.png" onerror="handleImageError(this, 'S3 Block Public Access & TLS Policy')" loading="lazy" data-caption="S3 Permissions tab showing Block Public Access and DenyInsecureTransport TLS-only bucket policy.">
+            <figcaption>S3 Permissions tab showing Block Public Access and DenyInsecureTransport TLS-only bucket policy.</figcaption>
+            <div class="file-tag">bucket-permissions-policy.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-4/images/bucket-versioning-encryption.png" alt="S3 versioning and default encryption" data-fallback="../task-4/images/bucket-versioning-encryption.png" data-second-fallback="./task-4/images/bucket-settings.png" onerror="handleImageError(this, 'S3 Versioning & SSE-S3 Encryption')" loading="lazy" data-caption="S3 Properties tab showing Bucket Versioning = Enabled and Default encryption = SSE-S3.">
+            <figcaption>S3 Properties tab showing Bucket Versioning = Enabled and Default encryption = SSE-S3.</figcaption>
+            <div class="file-tag">bucket-versioning-encryption.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-4/images/recovered-object-versions.png" alt="S3 recovered object versions" data-fallback="../task-4/images/recovered-object-versions.png" data-second-fallback="./task-4/images/recovered-object.png" onerror="handleImageError(this, 'S3 Recovered Object & Delete Marker')" loading="lazy" data-caption="Show versions view for statement-002.csv: new version, delete marker, and original version preserved.">
+            <figcaption>Show versions view for statement-002.csv: new version, delete marker, and original version preserved.</figcaption>
+            <div class="file-tag">recovered-object-versions.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-4/images/db-connectivity-security.png" alt="RDS connectivity and security group" data-fallback="../task-4/images/db-connectivity-security.png" onerror="handleImageError(this, 'RDS Connectivity & Security')" loading="lazy" data-caption="RDS Connectivity & security showing Publicly accessible = No and database security group kp-records-db allowing only the app security group.">
+            <figcaption>RDS Connectivity &amp; security showing Publicly accessible = No and database security group kp-records-db allowing only the app security group.</figcaption>
+            <div class="file-tag">db-connectivity-security.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-4/images/db-configuration-encryption.png" alt="RDS configuration encryption" data-fallback="../task-4/images/db-configuration-encryption.png" onerror="handleImageError(this, 'RDS Encryption Configuration')" loading="lazy" data-caption="RDS Configuration tab confirming Encryption = Enabled with AWS KMS key aws/rds.">
+            <figcaption>RDS Configuration tab confirming Encryption = Enabled with AWS KMS key aws/rds.</figcaption>
+            <div class="file-tag">db-configuration-encryption.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-4/images/tls-connection-test.png" alt="TLS connection test from application instance" data-fallback="../task-4/images/tls-connection-test.png" onerror="handleImageError(this, 'PostgreSQL TLS Connection Test')" loading="lazy" data-caption="Session Manager terminal proving TLS connection to PostgreSQL (SSL connection TLSv1.2, ssl = t / Connected. TLS in use: t).">
+            <figcaption>Session Manager terminal proving TLS connection to PostgreSQL (SSL connection TLSv1.2, ssl = t / Connected. TLS in use: t).</figcaption>
+            <div class="file-tag">tls-connection-test.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-4/images/ebs-encrypted-volume.png" alt="Encrypted EBS volume attached" data-fallback="../task-4/images/ebs-encrypted-volume.png" onerror="handleImageError(this, 'Encrypted EBS Volume')" loading="lazy" data-caption="1 GiB gp3 EBS volume encrypted with aws/ebs and attached to the application instance.">
+            <figcaption>1 GiB gp3 EBS volume encrypted with aws/ebs and attached to the application instance.</figcaption>
+            <div class="file-tag">ebs-encrypted-volume.png</div>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- MATRIX -->
+    <section id="matrix">
+      <div class="container">
+        <p class="section-eyebrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          02 // Programme Control Matrix
+        </p>
+        <h2 class="section-title">Four-Week Security Architecture Comparison</h2>
+        <p class="section-intro">
+          How identity, network, compute, storage, and encryption controls build cumulatively across the Cloud Security Pilot internship.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Week &amp; Task</th>
+                <th>Primary Domain</th>
+                <th>Core AWS Services</th>
+                <th>Network / Exposure Control</th>
+                <th>Identity / Access Control</th>
+                <th>Encryption &amp; Recovery</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Week 1 · Task 1</strong><br>Launch &amp; Secure a Web Server</td>
+                <td>Public web workload hardening</td>
+                <td>EC2, Security Groups, IAM Instance Profile, SSM Session Manager, Tags</td>
+                <td>Inbound TCP 80 open; inbound TCP 22 removed; no key pair</td>
+                <td>No SSH; Session Manager via IAM instance profile</td>
+                <td>Documented residual risk: HTTP-only; production TLS needed</td>
+              </tr>
+              <tr>
+                <td><strong>Week 2 · Task 2</strong><br>Users &amp; Groups with Least Privilege</td>
+                <td>Identity &amp; access governance</td>
+                <td>IAM Groups, Inline Policies, Users, Permissions Boundary, Policy Simulator</td>
+                <td>N/A (IAM control plane)</td>
+                <td>Developers, Auditors, Support groups; named users; <code>LabBoundary</code>; no keys</td>
+                <td>Audit traceability via simulator proofs &amp; deletion of shared full access</td>
+              </tr>
+              <tr>
+                <td><strong>Week 3 · Task 3</strong><br>Build a Two-Tier Network</td>
+                <td>VPC segmentation &amp; tier isolation</td>
+                <td>VPC, Subnets, IGW, Route Tables, Security Groups, EC2, NAT Gateway, EIP</td>
+                <td><code>public-web</code> routed to IGW; <code>private-app</code> local-only; SG chaining port 8080</td>
+                <td>Session Manager on <code>kp-web</code>; private app reachable only from web SG</td>
+                <td>Temporary NAT validated outbound-only; deleted/released for cost safety</td>
+              </tr>
+              <tr>
+                <td><strong>Week 4 · Task 4</strong><br>Secure Storage &amp; a Private Database</td>
+                <td>Data protection (at rest &amp; in transit)</td>
+                <td>S3, RDS PostgreSQL, KMS, EBS, VPC SG, Session Manager, Terraform</td>
+                <td>S3 public blocked + TLS-only policy; RDS private subnet + app SG only on 5432</td>
+                <td>App security group only for DB; IAM-controlled S3 access</td>
+                <td>SSE-S3, <code>aws/rds</code>, <code>aws/ebs</code> KMS; S3 versioning/delete-marker recovery; TLSv1.2 verified</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="reports">
+      <div class="container">
+        <p class="section-eyebrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          03 // Full Documentation &amp; PDF Reports
+        </p>
+        <h2 class="section-title">Project READMEs &amp; Technical PDF Reports</h2>
+        <p class="section-intro">
+          Read the Markdown reports in the repository, download the PDF versions, or open any report directly in the browser with the built-in <strong>PDF.js</strong> viewer.
+        </p>
+
+        <div class="reports-grid">
+          <div class="report-card">
+            <span class="report-meta">WEEK 01 · TASK 01 · 26 NOV 2026</span>
+            <h3>Launch &amp; Secure a Web Server</h3>
+            <div class="report-actions">
+              <a class="btn btn-outline btn-small" href="./task-1/README.md" target="_blank" rel="noopener">README.md</a>
+              <a class="btn btn-outline btn-small" href="./task-1/docs/Cloud%20Security%20Pilot%20Week%201%2C%20Task%201%20%E2%80%94%20Launch%20%26%20Secure%20a%20Web%20Server.pdf" download>Download PDF</a>
+              <button class="btn btn-primary btn-small" type="button" data-pdf-url="./task-1/docs/Cloud%20Security%20Pilot%20Week%201%2C%20Task%201%20%E2%80%94%20Launch%20%26%20Secure%20a%20Web%20Server.pdf" data-pdf-title="Week 1 · Task 1 — Launch &amp; Secure a Web Server" data-pdf-download="Cloud Security Pilot Week 1, Task 1 — Launch & Secure a Web Server.pdf">View PDF.js</button>
+            </div>
+          </div>
+
+          <div class="report-card">
+            <span class="report-meta">WEEK 02 · TASK 02 · 01 DEC 2026</span>
+            <h3>Set Up Users &amp; Groups with Least Privilege</h3>
+            <div class="report-actions">
+              <a class="btn btn-outline btn-small" href="./task-2/README.md" target="_blank" rel="noopener">README.md</a>
+              <a class="btn btn-outline btn-small" href="./task-2/docs/task2-setup-users-groups-least-privilege.pdf" download>Download PDF</a>
+              <button class="btn btn-primary btn-small" type="button" data-pdf-url="./task-2/docs/task2-setup-users-groups-least-privilege.pdf" data-pdf-title="Week 2 · Task 2 — Set Up Users &amp; Groups with Least Privilege" data-pdf-download="task2-setup-users-groups-least-privilege.pdf">View PDF.js</button>
+            </div>
+          </div>
+
+          <div class="report-card">
+            <span class="report-meta">WEEK 03 · TASK 03 · 06 DEC 2026</span>
+            <h3>Build a Two-Tier Network</h3>
+            <div class="report-actions">
+              <a class="btn btn-outline btn-small" href="./task-3/README.md" target="_blank" rel="noopener">README.md</a>
+              <a class="btn btn-outline btn-small" href="./task-3/docs/task3-build-a-two-tier-network.pdf" download>Download PDF</a>
+              <button class="btn btn-primary btn-small" type="button" data-pdf-url="./task-3/docs/task3-build-a-two-tier-network.pdf" data-pdf-title="Week 3 · Task 3 — Build a Two-Tier Network" data-pdf-download="task3-build-a-two-tier-network.pdf">View PDF.js</button>
+            </div>
+          </div>
+
+          <div class="report-card">
+            <span class="report-meta">WEEK 04 · TASK 04 · 13 DEC 2026</span>
+            <h3>Secure Storage &amp; a Private Database</h3>
+            <div class="report-actions">
+              <a class="btn btn-outline btn-small" href="./task-4/README.md" target="_blank" rel="noopener">README.md</a>
+              <a class="btn btn-outline btn-small" href="./task-4/docs/task4-secure-storage-private-db.pdf" download>Download PDF</a>
+              <button class="btn btn-primary btn-small" type="button" data-pdf-url="./task-4/docs/task4-secure-storage-private-db.pdf" data-pdf-title="Week 4 · Task 4 — Secure Storage &amp; a Private Database" data-pdf-download="task4-secure-storage-private-db.pdf">View PDF.js</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTHOR & DISCLAIMER -->
+    <section id="author">
+      <div class="container">
+        <p class="section-eyebrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          04 // Author, Attribution &amp; Licensing
+        </p>
+        <h2 class="section-title">Jeffrey Obi — Cloud Security Pilot Intern</h2>
+        <p class="section-intro">
+          Executed the 4-week LearnCyber Academy (UK) Cloud Security Pilot internship programme in November–December 2026, focusing on practical AWS security architecture, identity least privilege, network segmentation, encryption, and audit-ready evidence.
+        </p>
+
+        <div class="callout" id="licensing">
+          <h3>Disclaimer &amp; Educational Sandbox Notice</h3>
+          <p>
+            The projects in this portfolio were undertaken in response to prompts from a training programme. They were all executed for educational purposes and are shared for exhibition purposes only. All tools and accounts implemented in their execution were temporarily provisioned by the provider (LearnCyber Academy, UK), with Task 4 also deployed in a personal AWS sandbox account using Terraform. All security and networking creations, deployments, and configurations were undertaken inside virtual sand-boxed environments. No real security events, identities, production environments, or attack victims were engaged while carrying out the projects. All contained screenshots are original evidence of work done and, along with project documentation, constitute the author's intellectual property.
+          </p>
+          <p style="margin-top:0.8rem;">
+            <strong>Licensing:</strong> Website source code is licensed under the <a href="./LICENSE"><code>MIT License</code></a>. Project reports, documentation, diagrams, and screenshots are covered under the <a href="./CONTENT-LICENSE.md"><code>CONTENT-LICENSE.md</code></a> (CC BY-NC-ND 4.0 unless stated otherwise). LearnCyber Academy name and wordmark belong to LearnCyber Ltd, UK and are used here for programme identification and attribution.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 class="footer-title">Cloud Security Pilot Internship</h4>
+          <p style="margin:0 0 0.8rem; max-width:42ch;">
+            Four-week AWS Cloud Security portfolio by Jeffrey Obi, delivered with LearnCyber Academy, UK (November–December 2026).
+          </p>
+          <p class="mono" style="margin:0; color:var(--cyan); font-size:0.74rem;">$ ./init --career cybersecurity _</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Projects</h4>
+          <ul class="footer-links">
+            <li><a href="#task-1">Week 1 · Secure Web Server</a></li>
+            <li><a href="#task-2">Week 2 · IAM Least Privilege</a></li>
+            <li><a href="#task-3">Week 3 · Two-Tier Network</a></li>
+            <li><a href="#task-4">Week 4 · Secure Storage &amp; Database</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Documentation &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="./task-1/README.md">Task 1 README</a></li>
+            <li><a href="./task-2/README.md">Task 2 README</a></li>
+            <li><a href="./task-3/README.md">Task 3 README</a></li>
+            <li><a href="./task-4/README.md">Task 4 README</a></li>
+            <li><a href="./LICENSE">LICENSE (MIT)</a></li>
+            <li><a href="./CONTENT-LICENSE.md">CONTENT-LICENSE.md</a></li>
+            <li><a href="./sitemap.xml">sitemap.xml</a> · <a href="./robots.txt">robots.txt</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Jeffrey Obi · LearnCyber Academy Cloud Security Pilot (UK)</span>
+        <span>Single-page portfolio · Built with Google Sans &amp; PDF.js</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PDF.js MODAL -->
+  <div class="modal" id="pdf-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel pdf-panel">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="mono-tag">PDF.js Viewer</span>
+          <h3 id="pdf-modal-title">Project Report</h3>
+        </div>
+        <div class="pdf-toolbar">
+          <button class="tool-btn" id="pdf-zoom-out" type="button" aria-label="Zoom out">−</button>
+          <span class="mono-small" id="pdf-zoom-label">100%</span>
+          <button class="tool-btn" id="pdf-zoom-in" type="button" aria-label="Zoom in">+</button>
+          <button class="tool-btn" id="pdf-fit-width" type="button">Fit Width</button>
+          <span class="mono-small" id="pdf-page-info">Pages —</span>
+          <a class="btn btn-outline btn-small" id="pdf-new-tab-link" href="#" target="_blank" rel="noopener">Open in Tab</a>
+          <a class="btn btn-primary btn-small" id="pdf-download-link" href="#" download>Download</a>
+          <button class="icon-btn" type="button" data-close-modal aria-label="Close PDF viewer">✕</button>
+        </div>
+      </div>
+      <div class="pdf-status" id="pdf-status" hidden></div>
+      <div class="pdf-pages" id="pdf-pages" tabindex="0"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="modal" id="lightbox-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="lightbox-panel">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="mono-tag">Evidence Lightbox</span>
+          <h3 id="lightbox-title">Screenshot</h3>
+        </div>
+        <div class="lightbox-nav">
+          <button class="tool-btn" id="lightbox-prev" type="button" aria-label="Previous image">← Prev</button>
+          <button class="tool-btn" id="lightbox-next" type="button" aria-label="Next image">Next →</button>
+          <button class="icon-btn" type="button" data-close-modal aria-label="Close lightbox">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+        <div class="mono-small" id="lightbox-path"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Utility: SVG icon data URI / placeholder on image error ----------
+    window.handleBrandLogoError = function (img) {
+      if (img.dataset.triedFallback === 'true') {
+        img.style.display = 'none';
+        const fb = document.getElementById('brand-fallback');
+        if (fb) fb.style.display = 'inline';
+        return;
+      }
+      img.dataset.triedFallback = 'true';
+      if (img.dataset.fallback) {
+        img.src = img.dataset.fallback;
+      } else {
+        img.style.display = 'none';
+        const fb = document.getElementById('brand-fallback');
+        if (fb) fb.style.display = 'inline';
+      }
+    };
+
+    window.handleImageError = function (img, label) {
+      const fallback = img.dataset.fallback;
+      if (fallback && img.dataset.triedFallback !== 'true') {
+        img.dataset.triedFallback = 'true';
+        img.src = fallback;
+        return;
+      }
+      const second = img.dataset.secondFallback;
+      if (second && img.dataset.triedSecond !== 'true') {
+        img.dataset.triedSecond = 'true';
+        img.src = second;
+        return;
+      }
+      if (img.dataset.usedSvgFallback === 'true') return;
+      img.dataset.usedSvgFallback = 'true';
+      const text = (label || img.alt || 'Evidence image').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const rawPath = img.getAttribute('src') || '';
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+          <rect width="800" height="500" fill="#002766"/>
+          <g stroke="#ffffff" stroke-opacity="0.12" stroke-width="1">
+            <path d="M0 50H800M0 100H800M0 150H800M0 200H800M0 250H800M0 300H800M0 350H800M0 400H800M0 450H800"/>
+            <path d="M50 0V500M100 0V500M150 0V500M200 0V500M250 0V500M300 0V500M350 0V500M400 0V500M450 0V500M500 0V500M550 0V500M600 0V500M650 0V500M700 0V500M750 0V500"/>
+          </g>
+          <rect x="36" y="36" width="728" height="428" rx="8" fill="none" stroke="#8CE0FF" stroke-dasharray="8 6" stroke-opacity="0.7"/>
+          <text x="400" y="225" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700">${text}</text>
+          <text x="400" y="265" text-anchor="middle" fill="#B9E6FF" font-family="JetBrains Mono, monospace" font-size="13">IMAGE PLACEHOLDER — ADD SCREENSHOT TO REPOSITORY</text>
+          <text x="400" y="298" text-anchor="middle" fill="#8CE0FF" font-family="JetBrains Mono, monospace" font-size="11">${rawPath.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>
+        </svg>`;
+      img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      img.classList.add('img-fallback');
+    };
+
+    // ---------- Hero Dot-Matrix Orb (inspired by LearnCyber visual language) ----------
+    function renderHeroOrb() {
+      const svg = document.getElementById('hero-orb');
+      if (!svg) return;
+      const NS = 'http://www.w3.org/2000/svg';
+      const cx = 260, cy = 260, R = 204, step = 13.5;
+      const frag = document.createDocumentFragment();
+
+      for (let y = cy - R; y <= cy + R; y += step) {
+        for (let x = cx - R; x <= cx + R; x += step) {
+          const dx = x - cx;
+          const dy = y - cy;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist > R) continue;
+
+          const rn = dist / R;
+          const wave = Math.sin(x * 0.13) * Math.cos(y * 0.11) + Math.sin((x + y) * 0.065) * 0.55;
+          const diag = x - y;
+          const diagBand = Math.exp(-Math.pow((diag - 8) / 54, 2));
+          const patch = Math.exp(-Math.pow((x - (cx + 44)) / 86, 2) - Math.pow((y - (cy - 14)) / 78, 2));
+
+          const energy = (0.26 + 0.32 * wave) * (1 - rn * 0.68) + diagBand * 0.96 + patch * 0.44;
+          if (energy < 0.17) continue;
+
+          const opacity = Math.min(1, 0.14 + energy * 0.86);
+          const size = 2.0 + energy * 4.9;
+          const pick = Math.abs(Math.floor(Math.sin(x * 0.39 + y * 0.57) * 1000)) % 10;
+          const shape = pick < 5 ? 'circle' : pick < 8 ? 'rect' : 'diamond';
+
+          let el;
+          if (shape === 'circle') {
+            el = document.createElementNS(NS, 'circle');
+            el.setAttribute('cx', x.toFixed(1));
+            el.setAttribute('cy', y.toFixed(1));
+            el.setAttribute('r', (size * 0.52).toFixed(2));
+          } else if (shape === 'rect') {
+            el = document.createElementNS(NS, 'rect');
+            el.setAttribute('x', (x - size * 0.5).toFixed(1));
+            el.setAttribute('y', (y - size * 0.5).toFixed(1));
+            el.setAttribute('width', size.toFixed(2));
+            el.setAttribute('height', size.toFixed(2));
+          } else {
+            el = document.createElementNS(NS, 'polygon');
+            el.setAttribute('points', [
+              `${x.toFixed(1)},${(y - size * 0.65).toFixed(1)}`,
+              `${(x + size * 0.65).toFixed(1)},${y.toFixed(1)}`,
+              `${x.toFixed(1)},${(y + size * 0.65).toFixed(1)}`,
+              `${(x - size * 0.65).toFixed(1)},${y.toFixed(1)}`
+            ].join(' '));
+          }
+
+          const bright = energy > 0.82;
+          el.setAttribute('fill', bright ? '#FFFFFF' : (energy > 0.5 ? '#CDEBFF' : '#8CC8FF'));
+          el.setAttribute('opacity', opacity.toFixed(2));
+          frag.appendChild(el);
+        }
+      }
+      svg.appendChild(frag);
+    }
+
+    // ---------- Lightbox ----------
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxPath = document.getElementById('lightbox-path');
+    let lightboxItems = [];
+    let lightboxIndex = 0;
+
+    function collectLightboxItems() {
+      return Array.from(document.querySelectorAll('.evidence-card img, .arch-frame img')).filter(img => img.src && !img.src.startsWith('data:image/svg+xml'));
+    }
+
+    function openLightbox(img) {
+      const all = collectLightboxItems();
+      const idx = all.indexOf(img);
+      lightboxItems = all;
+      lightboxIndex = idx >= 0 ? idx : 0;
+      showLightboxItem(lightboxIndex);
+      lightboxModal.classList.add('open');
+      lightboxModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function showLightboxItem(index) {
+      if (!lightboxItems.length) return;
+      lightboxIndex = (index + lightboxItems.length) % lightboxItems.length;
+      const img = lightboxItems[lightboxIndex];
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt || 'Evidence screenshot';
+      lightboxTitle.textContent = img.alt || 'Evidence Screenshot';
+      const fig = img.closest('figure');
+      const cap = fig ? (fig.querySelector('figcaption')?.textContent || img.dataset.caption || '') : (img.dataset.caption || '');
+      lightboxCaption.textContent = cap;
+      lightboxPath.textContent = `${img.getAttribute('src')} (${lightboxIndex + 1} / ${lightboxItems.length})`;
+    }
+
+    document.addEventListener('click', (e) => {
+      const img = e.target.closest('.evidence-card img, .arch-frame img');
+      if (img) {
+        openLightbox(img);
+      }
+    });
+
+    document.getElementById('lightbox-prev').addEventListener('click', () => showLightboxItem(lightboxIndex - 1));
+    document.getElementById('lightbox-next').addEventListener('click', () => showLightboxItem(lightboxIndex + 1));
+
+    // ---------- PDF.js Modal ----------
+    const pdfModal = document.getElementById('pdf-modal');
+    const pdfPagesEl = document.getElementById('pdf-pages');
+    const pdfStatusEl = document.getElementById('pdf-status');
+    const pdfTitleEl = document.getElementById('pdf-modal-title');
+    const pdfPageInfo = document.getElementById('pdf-page-info');
+    const pdfZoomLabel = document.getElementById('pdf-zoom-label');
+    const pdfDownloadLink = document.getElementById('pdf-download-link');
+    const pdfNewTabLink = document.getElementById('pdf-new-tab-link');
+
+    let currentPdfDoc = null;
+    let currentPdfUrl = '';
+    let currentZoom = 1;
+
+    function setPdfStatus(message, isError = false) {
+      if (!message) {
+        pdfStatusEl.hidden = true;
+        pdfStatusEl.textContent = '';
+        pdfStatusEl.classList.remove('error');
+        return;
+      }
+      pdfStatusEl.hidden = false;
+      pdfStatusEl.textContent = message;
+      pdfStatusEl.classList.toggle('error', isError);
+    }
+
+    async function renderPdfDocument(doc, zoom = 1) {
+      pdfPagesEl.innerHTML = '';
+      currentZoom = zoom;
+      pdfZoomLabel.textContent = `${Math.round(zoom * 100)}%`;
+      pdfPageInfo.textContent = `Pages ${doc.numPages}`;
+
+      const containerWidth = Math.max(320, pdfPagesEl.clientWidth - 48);
+
+      for (let num = 1; num <= doc.numPages; num++) {
+        const page = await doc.getPage(num);
+        const unscaledViewport = page.getViewport({ scale: 1 });
+        const fitScale = containerWidth / unscaledViewport.width;
+        const scale = Math.max(0.5, fitScale * zoom);
+        const viewport = page.getViewport({ scale });
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'pdf-page-canvas';
+        canvas.setAttribute('aria-label', `PDF page ${num} of ${doc.numPages}`);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(viewport.width * dpr);
+        canvas.height = Math.floor(viewport.height * dpr);
+        canvas.style.width = `${Math.floor(viewport.width)}px`;
+        canvas.style.height = `${Math.floor(viewport.height)}px`;
+
+        const ctx = canvas.getContext('2d');
+        const renderContext = {
+          canvasContext: ctx,
+          viewport,
+          transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null
+        };
+        await page.render(renderContext).promise;
+        pdfPagesEl.appendChild(canvas);
+      }
+      pdfPageInfo.textContent = `${doc.numPages} page${doc.numPages === 1 ? '' : 's'}`;
+    }
+
+    async function openPdfModal(url, title, downloadName) {
+      pdfModal.classList.add('open');
+      pdfModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+
+      pdfTitleEl.textContent = title || 'Project Report';
+      pdfDownloadLink.href = url;
+      pdfDownloadLink.setAttribute('download', downloadName || 'project-report.pdf');
+      pdfNewTabLink.href = url;
+      pdfPagesEl.innerHTML = '';
+      pdfZoomLabel.textContent = '100%';
+      pdfPageInfo.textContent = 'Loading…';
+      setPdfStatus('Loading PDF via PDF.js…');
+
+      currentPdfUrl = url;
+
+      if (!window.pdfjsLib) {
+        showPdfFallback('PDF.js library is unavailable (possibly offline or CDN blocked). You can still open the PDF in a new tab or download it.');
+        return;
+      }
+
+      try {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        const loadingTask = window.pdfjsLib.getDocument({ url });
+        const doc = await loadingTask.promise;
+        currentPdfDoc = doc;
+        setPdfStatus('');
+        await renderPdfDocument(doc, 1);
+      } catch (err) {
+        console.error('PDF.js load error:', err);
+        showPdfFallback(
+          `Could not render this PDF with PDF.js (${err?.message || 'load error'}). If opening locally via file://, run a local HTTP server or deploy to GitHub Pages. You can also open in a new tab or download below.`
+        );
+      }
+    }
+
+    function showPdfFallback(message) {
+      setPdfStatus(message, true);
+      pdfPageInfo.textContent = 'Fallback mode';
+      pdfPagesEl.innerHTML = '';
+      const iframe = document.createElement('iframe');
+      iframe.src = currentPdfUrl;
+      iframe.className = 'pdf-fallback-frame';
+      iframe.title = 'PDF Fallback Viewer';
+      pdfPagesEl.appendChild(iframe);
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pdf-url]');
+      if (!btn) return;
+      const url = btn.getAttribute('data-pdf-url');
+      const title = btn.getAttribute('data-pdf-title') || 'Project Report';
+      const downloadName = btn.getAttribute('data-pdf-download') || '';
+      openPdfModal(url, title, downloadName);
+    });
+
+    document.getElementById('pdf-zoom-in').addEventListener('click', async () => {
+      if (!currentPdfDoc) return;
+      await renderPdfDocument(currentPdfDoc, Math.min(2.5, currentZoom + 0.2));
+    });
+
+    document.getElementById('pdf-zoom-out').addEventListener('click', async () => {
+      if (!currentPdfDoc) return;
+      await renderPdfDocument(currentPdfDoc, Math.max(0.5, currentZoom - 0.2));
+    });
+
+    document.getElementById('pdf-fit-width').addEventListener('click', async () => {
+      if (!currentPdfDoc) return;
+      await renderPdfDocument(currentPdfDoc, 1);
+    });
+
+    // Close modals
+    function closeAllModals() {
+      pdfModal.classList.remove('open');
+      pdfModal.setAttribute('aria-hidden', 'true');
+      lightboxModal.classList.remove('open');
+      lightboxModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-close-modal]')) {
+        closeAllModals();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllModals();
+      } else if (lightboxModal.classList.contains('open')) {
+        if (e.key === 'ArrowLeft') showLightboxItem(lightboxIndex - 1);
+        if (e.key === 'ArrowRight') showLightboxItem(lightboxIndex + 1);
+      }
+    });
+
+    // ---------- Mobile Nav ----------
+    const navToggle = document.getElementById('nav-toggle');
+    const primaryNav = document.getElementById('primary-nav');
+    navToggle.addEventListener('click', () => {
+      const isOpen = primaryNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    primaryNav.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') {
+        primaryNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // ---------- Active Section Highlight ----------
+    const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+    const sections = navLinks
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    if ('IntersectionObserver' in window && sections.length) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            navLinks.forEach(link => {
+              link.classList.toggle('active', link.getAttribute('href') === id);
+            });
+          }
+        });
+      }, { rootMargin: '-25% 0px -65% 0px', threshold: 0.01 });
+
+      sections.forEach(sec => observer.observe(sec));
+    }
+
+    // ---------- Init ----------
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHeroOrb();
+    });
+  </script>
+</body>
+</html>
