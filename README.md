@@ -1,7 +1,7 @@
 <div align="center">
   <p><img src="./images/lc-logo-wordmark.png" alt="techbiz academy logo" style="display: block; margin: 0 auto;"></p>
   <h1>LearnCyber Academy · Cloud Security Pilot</h1>
-  <p>Executed by</p>
+  <p>All projects executed by</p>
   <h3><img width="15" height="15" alt="shield(2)" src="https://github.com/user-attachments/assets/de672627-9503-420d-9e2c-8ebf0353afa8" /> Jeffrey Obi</h3>
 </div>
 
