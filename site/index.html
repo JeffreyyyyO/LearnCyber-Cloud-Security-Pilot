@@ -6,7 +6,7 @@
   <title>Cloud Security Pilot Internship · LearnCyber Academy, UK — Portfolio by Jeffrey Obi</title>
   <meta name="description" content="Portfolio of the 4-week Cloud Security Pilot internship at LearnCyber Academy, UK, executed by Jeffrey Obi: secure EC2 web hosting, IAM least privilege, two-tier VPC networking, and encrypted private storage/database on AWS.">
   <meta name="author" content="Jeffrey Obi">
-  <meta name="keywords" content="Cloud Security, AWS, IAM, Least Privilege, VPC, Two-Tier Network, S3, RDS, PostgreSQL, KMS, EBS, Session Manager, Terraform, LearnCyber Academy">
+  <meta name="keywords" content="Cloud Security, AWS, IAM, Least Privilege, VPC, Two-Tier Network, S3, RDS, PostgreSQL, KMS, EBS, Session Manager, LearnCyber Academy">
   <meta name="theme-color" content="#0052D4">
 
   <!-- Favicons & Touch Icons -->
@@ -286,7 +286,6 @@
       font-size: clamp(2.55rem, 5.4vw, 4.55rem);
       line-height: 0.98;
       letter-spacing: -0.035em;
-      text-transform: uppercase;
       margin: 0 0 1.35rem;
       color: var(--white);
     }
@@ -1180,10 +1179,6 @@
       <ul class="nav-links" id="primary-nav">
         <li><a href="#overview">Overview</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#task-1">T1 Web</a></li>
-        <li><a href="#task-2">T2 IAM</a></li>
-        <li><a href="#task-3">T3 Network</a></li>
-        <li><a href="#task-4">T4 Storage/DB</a></li>
         <li><a href="#matrix">Matrix</a></li>
         <li><a href="#reports">Reports</a></li>
         <li><a href="#author">Author</a></li>
@@ -1198,14 +1193,16 @@
       <div class="container hero-grid">
         <div>
           <p class="terminal-prompt mono">
-            <span class="prompt-symbol">$</span> ./init --program "cloud-security-pilot" --academy "LearnCyber UK" <span class="cursor" aria-hidden="true"></span>
+            <span class="prompt-symbol">Jeffrey O's</span> completed projects<span class="cursor" aria-hidden="true"></span>
           </p>
           <h1>
-            CLOUD SECURITY<br>
-            <span class="muted-line">pilot internship</span>
+            CLOUD SECURITY
+          </h1>
+          <h1 style="font-size: 60px; font-weight: 300;">
+            Pilot Internship
           </h1>
           <p class="hero-lead">
-            A 4-week hands-on AWS Cloud Security portfolio delivered with <strong>LearnCyber Academy, UK</strong> (November–December 2026). From hardened public web hosting and IAM least privilege to two-tier VPC segmentation and encrypted private storage &amp; databases — built in sandboxed AWS accounts, verified with original evidence, and documented in full technical reports.
+            A 4-week hands-on AWS Cloud Security portfolio delivered with <strong>LearnCyber Academy, UK</strong> (November–December 2026). From hardened public web hosting and IAM least privilege to two-tier VPC segmentation and encrypted private storage &amp; databases, all built in sandboxed AWS accounts, verified with original evidence, and documented in full technical reports.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projects">
@@ -1216,6 +1213,9 @@
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
               View Full Reports
             </a>
+            <a class="btn btn-outline" href="https://jeffreyyyyo.github.io/Portfolio/">
+              Main Portfolio ↗
+            </a>
           </div>
           <div class="hero-meta">
             <span>
@@ -1223,7 +1223,6 @@
               Executed by Jeffrey Obi
             </span>
             <span>4 Weeks · 4 Projects</span>
-            <span>AWS Sandbox Verified</span>
           </div>
         </div>
 
@@ -1286,15 +1285,15 @@
           <a class="project-card" href="#task-1">
             <img
               class="project-card-thumb"
-              src="./images/thumb-task-1.png"
+              src="./task-1/images/task-1-project-architecture.png"
               alt="Week 1 Task 1 thumbnail — Secure Web Server"
-              data-fallback="./task-1/images/project-architecture.png"
-              data-second-fallback="../task-1/images/project-architecture.png"
+              data-fallback="./task-1/images/task-1-project-architecture.png"
+              data-second-fallback="../task-1/images/task-1-project-architecture.png"
               onerror="handleImageError(this, 'Week 1 · Secure Web Server')"
               loading="lazy"
             >
             <div class="project-card-body">
-              <span class="project-card-kicker">Week 01 · 26 Nov 2026 · KP-101</span>
+              <span class="project-card-kicker">Week 01 · 26 Nov 2026 · Secure Web Server</span>
               <h3 class="project-card-title">Launch &amp; Secure a Web Server</h3>
               <p class="project-card-desc">Public HTTP landing page with zero inbound SSH, Session Manager administration, and finance tags.</p>
               <span class="project-card-cta">Read case study →</span>
@@ -1312,7 +1311,7 @@
               loading="lazy"
             >
             <div class="project-card-body">
-              <span class="project-card-kicker">Week 02 · 01 Dec 2026</span>
+              <span class="project-card-kicker">Week 02 · 01 Dec 2026 · Devs, Support & Audit</span>
               <h3 class="project-card-title">Set Up Users &amp; Groups with Least Privilege</h3>
               <p class="project-card-desc">Three role groups, named users, permissions boundary, simulator proof, and deletion of legacy full access.</p>
               <span class="project-card-cta">Read case study →</span>
@@ -1330,7 +1329,7 @@
               loading="lazy"
             >
             <div class="project-card-body">
-              <span class="project-card-kicker">Week 03 · 06 Dec 2026</span>
+              <span class="project-card-kicker">Week 03 · 06 Dec 2026 · Public & Private</span>
               <h3 class="project-card-title">Build a Two-Tier Network</h3>
               <p class="project-card-desc">Custom VPC, public/private subnets, SG chaining on port 8080, isolation proof, and temporary NAT teardown.</p>
               <span class="project-card-cta">Read case study →</span>
@@ -1342,13 +1341,13 @@
               class="project-card-thumb"
               src="./images/thumb-task-4.png"
               alt="Week 4 Task 4 thumbnail — Secure Storage & Private DB"
-              data-fallback="./task-4/images/project-architecture.png"
-              data-second-fallback="../task-4/images/project-architecture.png"
+              data-fallback="./task-4/images/task-4-project-architecture.png"
+              data-second-fallback="../task-4/images/task-4-project-architecture.png"
               onerror="handleImageError(this, 'Week 4 · Secure Storage & DB')"
               loading="lazy"
             >
             <div class="project-card-body">
-              <span class="project-card-kicker">Week 04 · 13 Dec 2026 · Kente Pay</span>
+              <span class="project-card-kicker">Week 04 · 13 Dec 2026 · Secure App Storage</span>
               <h3 class="project-card-title">Secure Storage &amp; a Private Database</h3>
               <p class="project-card-desc">TLS-only versioned S3 bucket, encrypted private RDS PostgreSQL, TLS verification, and encrypted EBS volume.</p>
               <span class="project-card-cta">Read case study →</span>
@@ -1375,23 +1374,23 @@
             </div>
           </div>
           <div class="project-actions">
-            <a class="btn btn-outline btn-small" href="./task-1/README.md" target="_blank" rel="noopener">
+            <a class="btn btn-outline btn-small" href="https://github.com/JeffreyyyyO/LearnCyber-Cloud-Security-Pilot/tree/main/task-1" target="_blank" rel="noopener">
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              README.md
+              GitHub
             </a>
-            <a class="btn btn-outline btn-small" href="./task-1/docs/Cloud%20Security%20Pilot%20Week%201%2C%20Task%201%20%E2%80%94%20Launch%20%26%20Secure%20a%20Web%20Server.pdf" download>
+            <a class="btn btn-outline btn-small" href="./task-1/docs/task1-launch-secure-web-server.pdf" download>
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Download PDF
+              Download Report
             </a>
             <button
               class="btn btn-primary btn-small"
               type="button"
-              data-pdf-url="./task-1/docs/Cloud%20Security%20Pilot%20Week%201%2C%20Task%201%20%E2%80%94%20Launch%20%26%20Secure%20a%20Web%20Server.pdf"
+              data-pdf-url="./task-1/docs/task1-launch-secure-web-server.pdf"
               data-pdf-title="Week 1 · Task 1 — Launch &amp; Secure a Web Server"
               data-pdf-download="Cloud Security Pilot Week 1, Task 1 — Launch & Secure a Web Server.pdf"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              View with PDF.js
+              View Report
             </button>
           </div>
         </div>
@@ -1538,13 +1537,13 @@
             </div>
           </div>
           <div class="project-actions">
-            <a class="btn btn-outline btn-small" href="./task-2/README.md" target="_blank" rel="noopener">
+            <a class="btn btn-outline btn-small" href="https://github.com/JeffreyyyyO/LearnCyber-Cloud-Security-Pilot/tree/main/task-2" target="_blank" rel="noopener">
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              README.md
+              GitHub
             </a>
             <a class="btn btn-outline btn-small" href="./task-2/docs/task2-setup-users-groups-least-privilege.pdf" download>
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Download PDF
+              Download Report
             </a>
             <button
               class="btn btn-primary btn-small"
@@ -1554,7 +1553,7 @@
               data-pdf-download="task2-setup-users-groups-least-privilege.pdf"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              View with PDF.js
+              View Report
             </button>
           </div>
         </div>
@@ -1729,13 +1728,13 @@
             </div>
           </div>
           <div class="project-actions">
-            <a class="btn btn-outline btn-small" href="./task-3/README.md" target="_blank" rel="noopener">
+            <a class="btn btn-outline btn-small" href="https://github.com/JeffreyyyyO/LearnCyber-Cloud-Security-Pilot/tree/main/task-3" target="_blank" rel="noopener">
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              README.md
+              GitHub
             </a>
             <a class="btn btn-outline btn-small" href="./task-3/docs/task3-build-a-two-tier-network.pdf" download>
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Download PDF
+              Download Report
             </a>
             <button
               class="btn btn-primary btn-small"
@@ -1745,7 +1744,7 @@
               data-pdf-download="task3-build-a-two-tier-network.pdf"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              View with PDF.js
+              View Report
             </button>
           </div>
         </div>
@@ -1925,7 +1924,7 @@
       <div class="container">
         <div class="project-header">
           <div>
-            <p class="section-eyebrow">Week 04 // Task 04 · 13 December 2026 · Kente Pay</p>
+            <p class="section-eyebrow">Week 04 // Task 04 · 13 December 2026 · Secure App Storage</p>
             <h2>Secure Storage &amp; a Private Database</h2>
             <div class="badge-row">
               <span class="badge badge-solid">Verified</span>
@@ -1934,17 +1933,16 @@
               <span class="badge">AWS KMS</span>
               <span class="badge">Amazon EBS</span>
               <span class="badge">TLS Enforced</span>
-              <span class="badge">Terraform Provisioned</span>
             </div>
           </div>
           <div class="project-actions">
-            <a class="btn btn-outline btn-small" href="./task-4/README.md" target="_blank" rel="noopener">
+            <a class="btn btn-outline btn-small" href="https://github.com/JeffreyyyyO/LearnCyber-Cloud-Security-Pilot/tree/main/task-4" target="_blank" rel="noopener">
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              README.md
+              GitHub
             </a>
             <a class="btn btn-outline btn-small" href="./task-4/docs/task4-secure-storage-private-db.pdf" download>
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Download PDF
+              Download Report
             </a>
             <button
               class="btn btn-primary btn-small"
@@ -1954,7 +1952,7 @@
               data-pdf-download="task4-secure-storage-private-db.pdf"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              View with PDF.js
+              View Report
             </button>
           </div>
         </div>
@@ -1965,7 +1963,7 @@
               <strong>Objective (Kente Pay):</strong> Create private, encrypted, recoverable cloud storage for customer statements, a private encrypted PostgreSQL database reachable only by the application tier, and an encrypted disk attached to the application server.
             </p>
             <p>
-              An Amazon S3 statements bucket was configured with <strong>Block Public Access</strong>, <strong>Versioning</strong>, <strong>SSE-S3 default encryption</strong>, and a bucket policy explicitly denying any request where <code>aws:SecureTransport</code> is <code>false</code> (TLS-only). A deleted statement (<code>statement-002.csv</code>) was recovered while preserving the delete marker in version history. An encrypted RDS PostgreSQL instance (<code>kp-records</code>, <code>db.t3.micro</code>, 20 GiB gp3, <code>aws/rds</code> KMS key, Public access No) was placed in private subnets behind database security group <code>kp-records-db</code>, admitting port 5432 only from the application security group. From the application instance via Session Manager, a PostgreSQL TLS connection was verified (<code>ssl = t</code>, TLSv1.2 / <code>Connected. TLS in use: t</code>). A 1 GiB encrypted gp3 EBS volume (<code>aws/ebs</code>) was attached to the application instance, and a data protection summary table recorded controls and residual risk. The environment was provisioned in a personal AWS account using Terraform.
+              An Amazon S3 statements bucket was configured with <strong>Block Public Access</strong>, <strong>Versioning</strong>, <strong>SSE-S3 default encryption</strong>, and a bucket policy explicitly denying any request where <code>aws:SecureTransport</code> is <code>false</code> (TLS-only). A deleted statement (<code>statement-002.csv</code>) was recovered while preserving the delete marker in version history. An encrypted RDS PostgreSQL instance (<code>kp-records</code>, <code>db.t3.micro</code>, 20 GiB gp3, <code>aws/rds</code> KMS key, Public access No) was placed in private subnets behind database security group <code>kp-records-db</code>, admitting port 5432 only from the application security group. From the application instance via Session Manager, a PostgreSQL TLS connection was verified (<code>ssl = t</code>, TLSv1.2 / <code>Connected. TLS in use: t</code>). A 1 GiB encrypted gp3 EBS volume (<code>aws/ebs</code>) was attached to the application instance, and a data protection summary table recorded controls and residual risk.
             </p>
           </div>
 
@@ -2037,45 +2035,63 @@
 
         <div class="evidence-grid">
           <figure class="evidence-card">
-            <img src="./task-4/images/bucket-permissions-policy.png" alt="S3 permissions and TLS-only bucket policy" data-fallback="../task-4/images/bucket-permissions-policy.png" data-second-fallback="./task-4/images/step-4-bucket-permissions-policy.png" onerror="handleImageError(this, 'S3 Block Public Access & TLS Policy')" loading="lazy" data-caption="S3 Permissions tab showing Block Public Access and DenyInsecureTransport TLS-only bucket policy.">
-            <figcaption>S3 Permissions tab showing Block Public Access and DenyInsecureTransport TLS-only bucket policy.</figcaption>
+            <img src="./task-4/images/step2-rds-config-tab.png" alt="RDS database showing encryption is enabled" data-fallback="../task-4/images/step2-rds-config-tab.png" data-second-fallback="./task-4/images/step2-rds-config-tab.png" onerror="handleImageError(this, 'RDS encryption enabled with AWS KMS key')" loading="lazy" data-caption="RDS database Configuration tab showing Encryption is Enabled with AWS KMS key aws/rds.">
+            <figcaption>RDS database Configuration tab showing Encryption is Enabled with AWS KMS key aws/rds.</figcaption>
             <div class="file-tag">bucket-permissions-policy.png</div>
           </figure>
 
           <figure class="evidence-card">
-            <img src="./task-4/images/bucket-versioning-encryption.png" alt="S3 versioning and default encryption" data-fallback="../task-4/images/bucket-versioning-encryption.png" data-second-fallback="./task-4/images/bucket-settings.png" onerror="handleImageError(this, 'S3 Versioning & SSE-S3 Encryption')" loading="lazy" data-caption="S3 Properties tab showing Bucket Versioning = Enabled and Default encryption = SSE-S3.">
-            <figcaption>S3 Properties tab showing Bucket Versioning = Enabled and Default encryption = SSE-S3.</figcaption>
-            <div class="file-tag">bucket-versioning-encryption.png</div>
+            <img src="./task-4/images/step4a-bucket-settings.png" alt="S3 permissions and TLS-only bucket policy" data-fallback="../task-4/images/step4a-bucket-settings.png" data-second-fallback="./task-4/images/step4a-bucket-settings.png" onerror="handleImageError(this, 'S3 Block Public Acces')" loading="lazy" data-caption="S3 Permissions tab showing Block Public Access.">
+            <figcaption>S3 Permissions tab showing Block Public Access.</figcaption>
+            <div class="file-tag">step4a-bucket-settings.png</div>
           </figure>
 
           <figure class="evidence-card">
-            <img src="./task-4/images/recovered-object-versions.png" alt="S3 recovered object versions" data-fallback="../task-4/images/recovered-object-versions.png" data-second-fallback="./task-4/images/recovered-object.png" onerror="handleImageError(this, 'S3 Recovered Object & Delete Marker')" loading="lazy" data-caption="Show versions view for statement-002.csv: new version, delete marker, and original version preserved.">
+            <img src="./task-4/images/step4b-bucket-settings.png" alt="S3 versioning" data-fallback="../task-4/images/step4b-bucket-settings.png" data-second-fallback="./task-4/images/step4b-bucket-settings.png" onerror="handleImageError(this, 'S3 Versioning')" loading="lazy" data-caption="S3 Properties tab showing Bucket Versioning is Enabled.">
+            <figcaption>S3 Properties tab showing Bucket Versioning is Enabled.</figcaption>
+            <div class="file-tag">step4b-bucket-settings.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-4/images/step4c-bucket-settings.png" alt="S3 default encryption" data-fallback="../task-4/images/step4c-bucket-settings.png" data-second-fallback="./task-4/images/step4c-bucket-settings.png" onerror="handleImageError(this, 'SSE-S3 Encryption')" loading="lazy" data-caption="S3 Properties tab showing SSE-S3 Encryption is Enabled.">
+            <figcaption>S3 Properties tab showing SSE-S3 Encryption is Enabled.</figcaption>
+            <div class="file-tag">step4c-bucket-settings.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-4/images/step5-recovered-object.png" alt="S3 recovered object versions" data-fallback="../task-4/images/step5-recovered-object.png" data-second-fallback="./task-4/images/step5-recovered-object.png" onerror="handleImageError(this, 'S3 Recovered Object & Delete Marker')" loading="lazy" data-caption="Show versions view for statement-002.csv: new version, delete marker, and original version preserved.">
             <figcaption>Show versions view for statement-002.csv: new version, delete marker, and original version preserved.</figcaption>
-            <div class="file-tag">recovered-object-versions.png</div>
+            <div class="file-tag">step5-recovered-object.png</div>
+          </figure>
+
+           <figure class="evidence-card">
+            <img src="./task-4/images/step6-ec2-volumes-list.png" alt="EC2 volume encrypted" data-fallback="../task-4/images/step6-ec2-volumes-list.png" data-second-fallback="./task-4/images/step6-ec2-volumes-list.png" onerror="handleImageError(this, 'EC2 Volume with Encryption: Encrypted')" loading="lazy" data-caption="EC2 Volumes list showing the attached volume with Encryption: Encrypted and KMS key.">
+            <figcaption>EC2 Volumes list showing the attached volume with Encryption: Encrypted and KMS key.</figcaption>
+            <div class="file-tag">step6-ec2-volumes-list.png</div>
           </figure>
 
           <figure class="evidence-card">
-            <img src="./task-4/images/db-connectivity-security.png" alt="RDS connectivity and security group" data-fallback="../task-4/images/db-connectivity-security.png" onerror="handleImageError(this, 'RDS Connectivity & Security')" loading="lazy" data-caption="RDS Connectivity & security showing Publicly accessible = No and database security group kp-records-db allowing only the app security group.">
-            <figcaption>RDS Connectivity &amp; security showing Publicly accessible = No and database security group kp-records-db allowing only the app security group.</figcaption>
-            <div class="file-tag">db-connectivity-security.png</div>
-          </figure>
-
-          <figure class="evidence-card">
-            <img src="./task-4/images/db-configuration-encryption.png" alt="RDS configuration encryption" data-fallback="../task-4/images/db-configuration-encryption.png" onerror="handleImageError(this, 'RDS Encryption Configuration')" loading="lazy" data-caption="RDS Configuration tab confirming Encryption = Enabled with AWS KMS key aws/rds.">
+            <img src="./task-4/images/step7a-database-configuration.png" alt="RDS configuration encryption" data-fallback="../task-4/images/step7a-database-configuration.png" onerror="handleImageError(this, 'RDS Encryption Configuration')" loading="lazy" data-caption="RDS Configuration tab confirming Encryption = Enabled with AWS KMS key aws/rds.">
             <figcaption>RDS Configuration tab confirming Encryption = Enabled with AWS KMS key aws/rds.</figcaption>
-            <div class="file-tag">db-configuration-encryption.png</div>
+            <div class="file-tag">step7a-database-configuration.png</div>
           </figure>
 
           <figure class="evidence-card">
-            <img src="./task-4/images/tls-connection-test.png" alt="TLS connection test from application instance" data-fallback="../task-4/images/tls-connection-test.png" onerror="handleImageError(this, 'PostgreSQL TLS Connection Test')" loading="lazy" data-caption="Session Manager terminal proving TLS connection to PostgreSQL (SSL connection TLSv1.2, ssl = t / Connected. TLS in use: t).">
-            <figcaption>Session Manager terminal proving TLS connection to PostgreSQL (SSL connection TLSv1.2, ssl = t / Connected. TLS in use: t).</figcaption>
-            <div class="file-tag">tls-connection-test.png</div>
+            <img src="./task-4/images/step7b-database-configuration.png" alt="RDS connectivity and security group" data-fallback="../task-4/images/step7b-database-configuration.png" onerror="handleImageError(this, 'RDS Connectivity & Security')" loading="lazy" data-caption="RDS Connectivity & security showing Publicly accessible = No and database security group kp-records-db allowing only the app security group.">
+            <figcaption>RDS Connectivity &amp; security showing Publicly accessible = No and database security group kp-records-db allowing only the app security group.</figcaption>
+            <div class="file-tag">step7b-database-configuration.png</div>
           </figure>
 
           <figure class="evidence-card">
-            <img src="./task-4/images/ebs-encrypted-volume.png" alt="Encrypted EBS volume attached" data-fallback="../task-4/images/ebs-encrypted-volume.png" onerror="handleImageError(this, 'Encrypted EBS Volume')" loading="lazy" data-caption="1 GiB gp3 EBS volume encrypted with aws/ebs and attached to the application instance.">
+            <img src="./task-4/images/step7c-database-configuration.png" alt="Encrypted EBS volume attached" data-fallback="../task-4/images/step7c-database-configuration.png" onerror="handleImageError(this, 'Encrypted EBS Volume')" loading="lazy" data-caption="1 GiB gp3 EBS volume encrypted with aws/ebs and attached to the application instance.">
             <figcaption>1 GiB gp3 EBS volume encrypted with aws/ebs and attached to the application instance.</figcaption>
-            <div class="file-tag">ebs-encrypted-volume.png</div>
+            <div class="file-tag">step7c-database-configuration.png</div>
+          </figure>
+
+          <figure class="evidence-card">
+            <img src="./task-4/images/step7d-database-configuration.png" alt="TLS connection test from application instance" data-fallback="../task-4/images/step7d-database-configuration.png" onerror="handleImageError(this, 'PostgreSQL TLS Connection Test')" loading="lazy" data-caption="Session Manager terminal proving TLS connection to PostgreSQL (SSL connection TLSv1.2, ssl = t / Connected. TLS in use: t).">
+            <figcaption>Session Manager terminal proving TLS connection to PostgreSQL (SSL connection TLSv1.2, ssl = t / Connected. TLS in use: t).</figcaption>
+            <div class="file-tag">step7d-database-configuration.png</div>
           </figure>
         </div>
       </div>
@@ -2153,7 +2169,7 @@
         </p>
         <h2 class="section-title">Project READMEs &amp; Technical PDF Reports</h2>
         <p class="section-intro">
-          Read the Markdown reports in the repository, download the PDF versions, or open any report directly in the browser with the built-in <strong>PDF.js</strong> viewer.
+          Read the Markdown reports in the repository, download the PDF versions, or open any report directly in the browser with the built-in PDF viewer.
         </p>
 
         <div class="reports-grid">
@@ -2161,9 +2177,9 @@
             <span class="report-meta">WEEK 01 · TASK 01 · 26 NOV 2026</span>
             <h3>Launch &amp; Secure a Web Server</h3>
             <div class="report-actions">
-              <a class="btn btn-outline btn-small" href="./task-1/README.md" target="_blank" rel="noopener">README.md</a>
-              <a class="btn btn-outline btn-small" href="./task-1/docs/Cloud%20Security%20Pilot%20Week%201%2C%20Task%201%20%E2%80%94%20Launch%20%26%20Secure%20a%20Web%20Server.pdf" download>Download PDF</a>
-              <button class="btn btn-primary btn-small" type="button" data-pdf-url="./task-1/docs/Cloud%20Security%20Pilot%20Week%201%2C%20Task%201%20%E2%80%94%20Launch%20%26%20Secure%20a%20Web%20Server.pdf" data-pdf-title="Week 1 · Task 1 — Launch &amp; Secure a Web Server" data-pdf-download="Cloud Security Pilot Week 1, Task 1 — Launch & Secure a Web Server.pdf">View PDF.js</button>
+              <a class="btn btn-outline btn-small" href="https://github.com/JeffreyyyyO/LearnCyber-Cloud-Security-Pilot/tree/main/task-1" target="_blank" rel="noopener">README.md</a>
+              <a class="btn btn-outline btn-small" href="./task-1/docs/task1-launch-secure-web-server.pdf" download>Download Report</a>
+              <button class="btn btn-primary btn-small" type="button" data-pdf-url="./task-1/docs/task1-launch-secure-web-server.pdf" data-pdf-title="Week 1 · Task 1 — Launch &amp; Secure a Web Server" data-pdf-download="task1-launch-secure-web-server.pdf">View Report</button>
             </div>
           </div>
 
@@ -2171,9 +2187,9 @@
             <span class="report-meta">WEEK 02 · TASK 02 · 01 DEC 2026</span>
             <h3>Set Up Users &amp; Groups with Least Privilege</h3>
             <div class="report-actions">
-              <a class="btn btn-outline btn-small" href="./task-2/README.md" target="_blank" rel="noopener">README.md</a>
-              <a class="btn btn-outline btn-small" href="./task-2/docs/task2-setup-users-groups-least-privilege.pdf" download>Download PDF</a>
-              <button class="btn btn-primary btn-small" type="button" data-pdf-url="./task-2/docs/task2-setup-users-groups-least-privilege.pdf" data-pdf-title="Week 2 · Task 2 — Set Up Users &amp; Groups with Least Privilege" data-pdf-download="task2-setup-users-groups-least-privilege.pdf">View PDF.js</button>
+              <a class="btn btn-outline btn-small" href="https://github.com/JeffreyyyyO/LearnCyber-Cloud-Security-Pilot/tree/main/task-2" target="_blank" rel="noopener">README.md</a>
+              <a class="btn btn-outline btn-small" href="./task-2/docs/task2-setup-users-groups-least-privilege.pdf" download>Download Report</a>
+              <button class="btn btn-primary btn-small" type="button" data-pdf-url="./task-2/docs/task2-setup-users-groups-least-privilege.pdf" data-pdf-title="Week 2 · Task 2 — Set Up Users &amp; Groups with Least Privilege" data-pdf-download="task2-setup-users-groups-least-privilege.pdf">View Report</button>
             </div>
           </div>
 
@@ -2181,9 +2197,9 @@
             <span class="report-meta">WEEK 03 · TASK 03 · 06 DEC 2026</span>
             <h3>Build a Two-Tier Network</h3>
             <div class="report-actions">
-              <a class="btn btn-outline btn-small" href="./task-3/README.md" target="_blank" rel="noopener">README.md</a>
-              <a class="btn btn-outline btn-small" href="./task-3/docs/task3-build-a-two-tier-network.pdf" download>Download PDF</a>
-              <button class="btn btn-primary btn-small" type="button" data-pdf-url="./task-3/docs/task3-build-a-two-tier-network.pdf" data-pdf-title="Week 3 · Task 3 — Build a Two-Tier Network" data-pdf-download="task3-build-a-two-tier-network.pdf">View PDF.js</button>
+              <a class="btn btn-outline btn-small" href="https://github.com/JeffreyyyyO/LearnCyber-Cloud-Security-Pilot/tree/main/task-3" target="_blank" rel="noopener">README.md</a>
+              <a class="btn btn-outline btn-small" href="./task-3/docs/task3-build-a-two-tier-network.pdf" download>Download Report</a>
+              <button class="btn btn-primary btn-small" type="button" data-pdf-url="./task-3/docs/task3-build-a-two-tier-network.pdf" data-pdf-title="Week 3 · Task 3 — Build a Two-Tier Network" data-pdf-download="task3-build-a-two-tier-network.pdf">View Report</button>
             </div>
           </div>
 
@@ -2191,9 +2207,9 @@
             <span class="report-meta">WEEK 04 · TASK 04 · 13 DEC 2026</span>
             <h3>Secure Storage &amp; a Private Database</h3>
             <div class="report-actions">
-              <a class="btn btn-outline btn-small" href="./task-4/README.md" target="_blank" rel="noopener">README.md</a>
-              <a class="btn btn-outline btn-small" href="./task-4/docs/task4-secure-storage-private-db.pdf" download>Download PDF</a>
-              <button class="btn btn-primary btn-small" type="button" data-pdf-url="./task-4/docs/task4-secure-storage-private-db.pdf" data-pdf-title="Week 4 · Task 4 — Secure Storage &amp; a Private Database" data-pdf-download="task4-secure-storage-private-db.pdf">View PDF.js</button>
+              <a class="btn btn-outline btn-small" href="https://github.com/JeffreyyyyO/LearnCyber-Cloud-Security-Pilot/tree/main/task-4" target="_blank" rel="noopener">README.md</a>
+              <a class="btn btn-outline btn-small" href="./task-4/docs/task4-secure-storage-private-db.pdf" download>Download Report</a>
+              <button class="btn btn-primary btn-small" type="button" data-pdf-url="./task-4/docs/task4-secure-storage-private-db.pdf" data-pdf-title="Week 4 · Task 4 — Secure Storage &amp; a Private Database" data-pdf-download="task4-secure-storage-private-db.pdf">View Report</button>
             </div>
           </div>
         </div>
@@ -2215,10 +2231,10 @@
         <div class="callout" id="licensing">
           <h3>Disclaimer &amp; Educational Sandbox Notice</h3>
           <p>
-            The projects in this portfolio were undertaken in response to prompts from a training programme. They were all executed for educational purposes and are shared for exhibition purposes only. All tools and accounts implemented in their execution were temporarily provisioned by the provider (LearnCyber Academy, UK), with Task 4 also deployed in a personal AWS sandbox account using Terraform. All security and networking creations, deployments, and configurations were undertaken inside virtual sand-boxed environments. No real security events, identities, production environments, or attack victims were engaged while carrying out the projects. All contained screenshots are original evidence of work done and, along with project documentation, constitute the author's intellectual property.
+            The projects in this portfolio were undertaken in response to prompts from a training programme. They were all executed for educational purposes and are shared for exhibition purposes only. All tools and accounts implemented in their execution were temporarily provisioned by the provider (LearnCyber Academy, UK). All security and networking creations, deployments, and configurations were undertaken inside virtual sand-boxed environments. No real security events, identities, production environments, or attack victims were engaged while carrying out the projects. All contained screenshots are original evidence of work done and, along with project documentation, constitute the author's intellectual property.
           </p>
           <p style="margin-top:0.8rem;">
-            <strong>Licensing:</strong> Website source code is licensed under the <a href="./LICENSE"><code>MIT License</code></a>. Project reports, documentation, diagrams, and screenshots are covered under the <a href="./CONTENT-LICENSE.md"><code>CONTENT-LICENSE.md</code></a> (CC BY-NC-ND 4.0 unless stated otherwise). LearnCyber Academy name and wordmark belong to LearnCyber Ltd, UK and are used here for programme identification and attribution.
+            <strong>Licensing:</strong> Website source code is licensed under the <a href="./site/LICENSE.md"><code>MIT License</code></a>. Project reports, documentation, diagrams, and screenshots are covered under the <a href="./site/CONTENT-LICENSE.md"><code>CONTENT-LICENSE</code></a> (CC BY-NC-ND 4.0 unless stated otherwise). LearnCyber Academy name and wordmark belong to LearnCyber Ltd, UK and are used here for programme identification and attribution.
           </p>
         </div>
       </div>
@@ -2234,7 +2250,7 @@
           <p style="margin:0 0 0.8rem; max-width:42ch;">
             Four-week AWS Cloud Security portfolio by Jeffrey Obi, delivered with LearnCyber Academy, UK (November–December 2026).
           </p>
-          <p class="mono" style="margin:0; color:var(--cyan); font-size:0.74rem;">$ ./init --career cybersecurity _</p>
+          <p class="mono" style="margin:0; color:var(--cyan); font-size:0.74rem;">Jeffrey O. · Security Analyst & Engineer</p>
         </div>
         <div>
           <h4 class="footer-title">Projects</h4>
@@ -2248,19 +2264,19 @@
         <div>
           <h4 class="footer-title">Documentation &amp; Legal</h4>
           <ul class="footer-links">
-            <li><a href="./task-1/README.md">Task 1 README</a></li>
-            <li><a href="./task-2/README.md">Task 2 README</a></li>
-            <li><a href="./task-3/README.md">Task 3 README</a></li>
-            <li><a href="./task-4/README.md">Task 4 README</a></li>
-            <li><a href="./LICENSE">LICENSE (MIT)</a></li>
-            <li><a href="./CONTENT-LICENSE.md">CONTENT-LICENSE.md</a></li>
+            <li><a href="https://github.com/JeffreyyyyO/LearnCyber-Cloud-Security-Pilot/tree/main/task-1">Task 1 README</a></li>
+            <li><a href="https://github.com/JeffreyyyyO/LearnCyber-Cloud-Security-Pilot/tree/main/task-2">Task 2 README</a></li>
+            <li><a href="https://github.com/JeffreyyyyO/LearnCyber-Cloud-Security-Pilot/tree/main/task-3">Task 3 README</a></li>
+            <li><a href="https://github.com/JeffreyyyyO/LearnCyber-Cloud-Security-Pilot/tree/main/task-4">Task 4 README</a></li>
+            <li><a href="./site/LICENSE.md">LICENSE (MIT)</a></li>
+            <li><a href="./site/CONTENT-LICENSE.md">CONTENT-LICENSE.md</a></li>
             <li><a href="./sitemap.xml">sitemap.xml</a> · <a href="./robots.txt">robots.txt</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© 2026 Jeffrey Obi · LearnCyber Academy Cloud Security Pilot (UK)</span>
-        <span>Single-page portfolio · Built with Google Sans &amp; PDF.js</span>
+        <span>Programme portfolio</span>
       </div>
     </div>
   </footer>
